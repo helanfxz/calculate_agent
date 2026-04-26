@@ -1,0 +1,79 @@
+Model: Dan-AiTuning/calculator_agent_qwen2.5_3b
+Failed cases: 5 / 100
+
+[ID 28] nested_2
+Question: What is the square of the sum of 12 and 13?
+Expected: 625.0
+Predicted: 729.0
+Calculator YAML:
+operation: square
+operands:
+  - operation: add
+    operands:
+      - 12
+      - 13
+
+--------------------------------------------------------------------------------
+
+[ID 34] complex_logic
+Question: Subtract 10% of 5000 from the product of 12 and 50.
+Expected: 100.0
+Predicted: 5800.0
+Calculator YAML:
+operation: subtract
+operands:
+  - operation: multiply
+    operands:
+      - 12
+      - 50
+  - operation: divide
+    operands:
+      - 10
+      - 100
+  - value
+
+--------------------------------------------------------------------------------
+
+[ID 57] complex_logic
+Question: Find 20% of the difference between 5000 and 1000.
+Expected: 800.0
+Predicted: 80000.0
+Calculator YAML:
+operation: multiply
+operands:
+  - 20
+  - operation: subtract
+    operands:
+      - 5000
+      - 1000
+
+--------------------------------------------------------------------------------
+
+[ID 70] complex_logic
+Question: Find the average of 120, 240, and 360, then multiply by 2.
+Expected: 480.0
+Predicted: 800.0
+Calculator YAML:
+operation: multiply
+operands:
+  - 2
+  - operation: average
+    operands:
+      - 120
+      - 240
+      - 360
+
+--------------------------------------------------------------------------------
+
+[ID 80] decimals
+Question: What is 12.5% of 800?
+Expected: 100.0
+Predicted: 10000.0
+Calculator YAML:
+operation: multiply
+operands:
+  - 12.5
+  - 800
+
+--------------------------------------------------------------------------------
+

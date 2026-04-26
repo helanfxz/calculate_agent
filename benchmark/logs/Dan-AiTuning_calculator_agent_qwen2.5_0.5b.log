@@ -1,0 +1,639 @@
+Model: Dan-AiTuning/calculator_agent_qwen2.5_0.5b
+Failed cases: 31 / 100
+
+[ID 4] nested_1
+Question: What is 5 times the sum of 123 and 456?
+Expected: 2895.0
+Predicted: 579.0
+Calculator YAML:
+operation: multiply
+operands:
+  - operation: add
+    operands:
+      - 123
+      - 456
+
+--------------------------------------------------------------------------------
+
+[ID 9] nested_2
+Question: What is 3 times the result of 100 minus the product of 4 and 7?
+Expected: 216.0
+Predicted: 25.0
+Calculator YAML:
+operation: subtract
+operands:
+  - operation: multiply
+    operands:
+      - 4
+      - 7
+  - operation: multiply
+    operands:
+      - 3
+
+--------------------------------------------------------------------------------
+
+[ID 22] nested_1
+Question: Divide 1575 by the difference between 100 and 25.
+Expected: 21.0
+Predicted: 75.0
+Calculator YAML:
+operation: divide
+operands:
+  - operation: subtract
+    operands:
+      - 100
+      - 25
+
+--------------------------------------------------------------------------------
+
+[ID 23] nested_1
+Question: What is 15 percent of the sum of 1200 and 800?
+Expected: 300.0
+Predicted: 30000.0
+Calculator YAML:
+operation: multiply
+operands:
+  - operation: add
+    operands:
+      - 1200
+      - 800
+  - operation: multiply
+    operands:
+      - 15
+
+--------------------------------------------------------------------------------
+
+[ID 26] nested_2
+Question: Subtract the sum of 125 and 75 from the product of 40 and 15.
+Expected: 400.0
+Predicted: 475.0
+Calculator YAML:
+operation: subtract
+operands:
+  - operation: multiply
+    operands:
+      - 40
+      - 15
+  - operation: add
+    operands:
+      - 125
+
+--------------------------------------------------------------------------------
+
+[ID 29] nested_3
+Question: Divide 4800 by the product of 4 and the sum of 15 and 10.
+Expected: 48.0
+Predicted: 1120.0
+Calculator YAML:
+operation: divide
+operands:
+  - operation: multiply
+    operands:
+      - 4800
+      - operation: add
+        operands:
+          - 4
+          - 10
+  - operation: multiply
+    operands:
+      - 4
+      - operation: add
+        operands:
+          - 15
+
+--------------------------------------------------------------------------------
+
+[ID 30] nested_3
+Question: Multiply the difference of 200 and 50 by the sum of 12 and 8, then divide by 10.
+Expected: 300.0
+Predicted: 7.5
+Calculator YAML:
+operation: divide
+operands:
+  - operation: subtract
+    operands:
+      - 200
+      - 50
+  - operation: add
+    operands:
+      - 12
+      - 8
+
+--------------------------------------------------------------------------------
+
+[ID 31] nested_3
+Question: Subtract the product of 15 and 4 from the result of 1200 divided by 6.
+Expected: 140.0
+Predicted: -140.0
+Calculator YAML:
+operation: subtract
+operands:
+  - operation: multiply
+    operands:
+      - 15
+      - 4
+  - operation: divide
+    operands:
+      - 1200
+      - 6
+
+--------------------------------------------------------------------------------
+
+[ID 33] complex_logic
+Question: Divide the sum of 456 and 544 by 20, then multiply by the sum of 5 and 7.
+Expected: 600.0
+Predicted: 4.166666666666667
+Calculator YAML:
+operation: multiply
+operands:
+  - operation: divide
+    operands:
+      - operation: add
+        operands:
+          - 456
+          - 544
+      - operation: multiply
+        operands:
+          - 20
+          - operation: add
+            operands:
+              - 5
+              - 7
+
+--------------------------------------------------------------------------------
+
+[ID 34] complex_logic
+Question: Subtract 10% of 5000 from the product of 12 and 50.
+Expected: 100.0
+Predicted: None
+Calculator YAML:
+operation: subtract
+operands:
+  - operation: multiply
+    operands:
+      - 12
+      - 50
+  - operation: subtract
+    operands:
+      - 0.10 * 5000
+
+---
+
+operation: subtract
+operands:
+  - operation: multiply
+    operands:
+      - 12
+      - 50
+  - operation: subtract
+    operands:
+      - 0.10 * 5000
+
+---
+
+operation: subtract
+operands:
+  - operation: multiply
+    operands:
+      - 12
+      - 50
+  - operation: subtract
+    operands:
+      - 0.10 * 5000
+
+---
+
+operation: subtract
+operands:
+  - operation: multiply
+    operands:
+      - 12
+      - 50
+  - operation: subtract
+    operands:
+      - 0.10 * 5000
+
+---
+
+operation: subtract
+operands:
+  - operation: multiply
+    operands:
+      - 12
+      - 50
+  - operation: subtract
+    operands:
+      - 0.10 * 5000
+
+--------------------------------------------------------------------------------
+
+[ID 41] multi_step
+Question: Multiply 12 by 5, add 140, then divide the whole result by 4.
+Expected: 50.0
+Predicted: 204.0
+Calculator YAML:
+operation: "add"
+operands:
+  - operation: multiply
+    operands:
+      - 12
+      - 5
+  - operation: add
+    operands:
+      - 140
+  - operation: divide
+    operands:
+      - 4
+
+--------------------------------------------------------------------------------
+
+[ID 44] nested_3
+Question: Subtract the sum of 45 and 55 from the product of 12 and the sum of 10 and 5.
+Expected: 80.0
+Predicted: 135.0
+Calculator YAML:
+operation: subtract
+operands:
+  - operation: multiply
+    operands:
+      - 12
+      - operation: add
+        operands:
+          - 10
+          - 5
+  - operation: add
+    operands:
+      - 45
+
+--------------------------------------------------------------------------------
+
+[ID 45] complex_logic
+Question: What is 25 percent of the result of 4000 minus 800?
+Expected: 800.0
+Predicted: 3199975.0
+Calculator YAML:
+operation: subtract
+operands:
+  - operation: multiply
+    operands:
+      - 4000
+      - 800
+  - operation: subtract
+    operands:
+      - 25
+
+--------------------------------------------------------------------------------
+
+[ID 47] multi_step
+Question: Add 75 to 125, multiply by 3, and subtract 100.
+Expected: 500.0
+Predicted: 61800.0
+Calculator YAML:
+operation: multiply
+operands:
+  - operation: add
+    operands:
+      - 75
+      - 125
+  - operation: multiply
+    operands:
+      - 3
+      - operation: add
+        operands:
+          - 3
+          - 100
+
+--------------------------------------------------------------------------------
+
+[ID 49] decimals
+Question: Multiply 0.125 by 800 and then add 10.5.
+Expected: 110.5
+Predicted: 20.5
+Calculator YAML:
+operation: add
+operands:
+  - operation: multiply
+    operands:
+      - 0.125
+      - 800
+  - operation: add
+    operands:
+      - 10.5
+
+--------------------------------------------------------------------------------
+
+[ID 50] nested_3
+Question: Divide the sum of 120 and 180 by the product of 5 and 6, then add 90.
+Expected: 100.0
+Predicted: 330.0
+Calculator YAML:
+operation: divide
+operands:
+  - operation: add
+    operands:
+      - operation: add
+        operands:
+          - 120
+          - 180
+      - operation: multiply
+        operands:
+          - 5
+          - 6
+
+--------------------------------------------------------------------------------
+
+[ID 53] multi_step
+Question: Divide 144 by 12, multiply by 10, and subtract 50.
+Expected: 70.0
+Predicted: 6000.0
+Calculator YAML:
+operation: multiply
+operands:
+  - operation: divide
+    operands:
+      - 144
+      - 12
+  - operation: multiply
+    operands:
+      - 10
+  - operation: subtract
+    operands:
+      - 50
+
+--------------------------------------------------------------------------------
+
+[ID 56] nested_3
+Question: Subtract the quotient of 100 and 4 from the product of 12 and 12.
+Expected: 119.0
+Predicted: 1197.0
+Calculator YAML:
+operation: subtract
+operands:
+  - operation: multiply
+    operands:
+      - 12
+      - 100
+  - operation: divide
+    operands:
+      - 12
+      - 4
+
+--------------------------------------------------------------------------------
+
+[ID 57] complex_logic
+Question: Find 20% of the difference between 5000 and 1000.
+Expected: 800.0
+Predicted: 99000.0
+Calculator YAML:
+operation: subtract
+operands:
+  - operation: multiply
+    operands:
+      - 20
+      - 5000
+  - operation: subtract
+    operands:
+      - 1000
+
+--------------------------------------------------------------------------------
+
+[ID 64] nested_2
+Question: Multiply 25 by the difference of 100 and 88, then add 700.
+Expected: 1000.0
+Predicted: 300.0
+Calculator YAML:
+operation: multiply
+operands:
+  - 25
+  - operation: subtract
+    operands:
+      - 100
+      - 88
+
+--------------------------------------------------------------------------------
+
+[ID 65] multi_step
+Question: Subtract 20 from 100, divide by 4, and multiply by 15.
+Expected: 300.0
+Predicted: 4800.0
+Calculator YAML:
+operation: multiply
+operands:
+  - operation: subtract
+    operands:
+      - 100
+      - 20
+  - operation: divide
+    operands:
+      - 4
+  - operation: multiply
+    operands:
+      - 15
+
+--------------------------------------------------------------------------------
+
+[ID 67] nested_1
+Question: Multiply the sum of 123 and 456 by 0.
+Expected: 0.0
+Predicted: 56088.0
+Calculator YAML:
+operation: multiply
+operands:
+  - operation: add
+    operands:
+      - 123
+      - 456
+  - operation: zero
+
+---
+
+operation: subtract
+operands:
+  - operation: multiply
+    operands:
+      - 123
+      - 456
+  - operation: zero
+
+---
+
+operation: subtract
+operands:
+  - operation: divide
+    operands:
+      - 123
+      - 456
+  - operation: zero
+
+---
+
+operation: subtract
+operands:
+  - operation: multiply
+    operands:
+      - 123
+      - 456
+  - operation: divide
+    operands:
+      - 0
+
+--------------------------------------------------------------------------------
+
+[ID 68] decimals
+Question: Subtract 15.75 from 100, then divide by 0.25.
+Expected: 337.0
+Predicted: -337.0
+Calculator YAML:
+operation: divide
+operands:
+  - operation: subtract
+    operands:
+      - 15.75
+      - 100
+  - operation: divide
+    operands:
+      - 0.25
+
+--------------------------------------------------------------------------------
+
+[ID 71] nested_2
+Question: Subtract the sum of 15 and 25 from the product of 10 and 10.
+Expected: 60.0
+Predicted: 125.0
+Calculator YAML:
+operation: subtract
+operands:
+  - operation: multiply
+    operands:
+      - 10
+      - 15
+  - operation: add
+    operands:
+      - 25
+
+--------------------------------------------------------------------------------
+
+[ID 78] multi_step
+Question: What is 1000 divided by 10, then divided by 10 again?
+Expected: 10.0
+Predicted: 100.0
+Calculator YAML:
+operation: divide
+operands:
+  - operation: divide
+    operands:
+      - 1000
+      - 10
+  - operation: divide
+    operands:
+      - 10
+      - 10
+
+--------------------------------------------------------------------------------
+
+[ID 80] decimals
+Question: What is 12.5% of 800?
+Expected: 100.0
+Predicted: 10000.0
+Calculator YAML:
+operation: multiply
+operands:
+  - 12.5
+  - 800
+
+--------------------------------------------------------------------------------
+
+[ID 81] nested_3
+Question: Multiply 10 by the sum of 5 and 5, then subtract 50.
+Expected: 50.0
+Predicted: 100.0
+Calculator YAML:
+operation: multiply
+operands:
+  - 10
+  - operation: add
+    operands:
+      - 5
+      - 5
+
+--------------------------------------------------------------------------------
+
+[ID 90] multi_step
+Question: Divide 500 by 2, then by 2, then by 5.
+Expected: 25.0
+Predicted: 100.0
+Calculator YAML:
+operation: divide
+operands:
+  - operation: divide
+    operands:
+      - 500
+      - operation: divide
+        operands:
+          - 2
+          - operation: divide
+            operands:
+              - 2
+              - operation: divide
+                operands:
+                  - 5
+
+--------------------------------------------------------------------------------
+
+[ID 93] nested_3
+Question: Add 10 to the product of 5 and the sum of 4 and 6.
+Expected: 60.0
+Predicted: 110.0
+Calculator YAML:
+operation: add
+operands:
+  - operation: multiply
+    operands:
+      - 10
+      - operation: add
+        operands:
+          - 5
+          - operation: add
+            operands:
+              - 4
+              - 6
+
+--------------------------------------------------------------------------------
+
+[ID 95] nested_2
+Question: Divide 1000 by the sum of 125 and 125.
+Expected: 4.0
+Predicted: 0.25
+Calculator YAML:
+operation: divide
+operands:
+  - operation: add
+    operands:
+      - 125
+      - 125
+  - operation: divide
+    operands:
+      - 1000
+
+--------------------------------------------------------------------------------
+
+[ID 96] multi_step
+Question: Take 100, add 200, subtract 50, multiply by 2.
+Expected: 500.0
+Predicted: 30000.0
+Calculator YAML:
+operation: multiply
+operands:
+  - operation: add
+    operands:
+      - 100
+      - 200
+  - operation: subtract
+    operands:
+      - 50
+  - operation: multiply
+    operands:
+      - 2
+
+--------------------------------------------------------------------------------
+

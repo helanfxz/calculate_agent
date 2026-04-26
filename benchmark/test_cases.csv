@@ -1,0 +1,101 @@
+id,category,question,expression,answer
+1,simple,What is 123 multiplied by 456?,123*456,56088
+2,simple,What is 1024 divided by 8?,1024/8,128
+3,simple,What is 9876 plus 1234?,9876+1234,11110
+4,nested_1,What is 5 times the sum of 123 and 456?,5*(123+456),2895
+5,nested_1,What is 100 divided by the difference of 20 and 15?,100/(20-15),20
+6,nested_1,"What is the product of 12 and 34, plus 56?",12*34+56,464
+7,nested_2,"What is the sum of 100 times 5, and 200 divided by 4?",100*5+200/4,550
+8,nested_2,"What is 987 times 654, divided by the sum of 321 and 11?",987*654/(321+11),1944.271084
+9,nested_2,What is 3 times the result of 100 minus the product of 4 and 7?,3*(100-4*7),216
+10,nested_2,"What is the product of the sum of 10 and 5, and the difference of 20 and 8?",(10+5)*(20-8),180
+11,simple_large,What is 8765 times 432?,8765*432,3786480
+12,simple_large,What is 999999 minus 123456?,999999-123456,876543
+13,simple_large,What is 1048576 divided by 1024?,1048576/1024,1024
+14,simple_large,What is 1234567 plus 7654321?,1234567+7654321,8888888
+15,simple_large,What is 50000 multiplied by 0.08?,50000*0.08,4000
+16,nested_1,What is 15 times the sum of 120 and 80?,15*(120+80),3000
+17,nested_1,What is 1000 divided by the result of 25 times 2?,1000/(25*2),20
+18,nested_1,"What is the product of 12 and 12, minus 44?",12*12-44,100
+19,nested_1,What is 500 minus the sum of 125 and 75?,500-(125+75),300
+20,nested_1,What is 0.5 times the result of 1000 minus 200?,0.5*(1000-200),400
+21,nested_1,Subtract 450 from the product of 25 and 36.,25*36-450,450
+22,nested_1,Divide 1575 by the difference between 100 and 25.,1575/(100-25),21
+23,nested_1,What is 15 percent of the sum of 1200 and 800?,(1200+800)*0.15,300
+24,nested_2,Add 120 to the product of 15 and the difference of 100 and 85.,120+15*(100-85),345
+25,nested_2,Divide the product of 12 and 15 by the sum of 7 and 13.,(12*15)/(7+13),9
+26,nested_2,Subtract the sum of 125 and 75 from the product of 40 and 15.,40*15-(125+75),400
+27,nested_2,Multiply 8 by the result of 1000 divided by the sum of 20 and 30.,8*(1000/(20+30)),160
+28,nested_2,What is the square of the sum of 12 and 13?,(12+13)*(12+13),625
+29,nested_3,Divide 4800 by the product of 4 and the sum of 15 and 10.,4800/(4*(15+10)),48
+30,nested_3,"Multiply the difference of 200 and 50 by the sum of 12 and 8, then divide by 10.",(200-50)*(12+8)/10,300
+31,nested_3,Subtract the product of 15 and 4 from the result of 1200 divided by 6.,(1200/6)-(15*4),140
+32,nested_3,Add the product of 9 and 8 to the quotient of 144 and 12.,9*8+(144/12),84
+33,complex_logic,"Divide the sum of 456 and 544 by 20, then multiply by the sum of 5 and 7.",((456+544)/20)*(5+7),600
+34,complex_logic,Subtract 10% of 5000 from the product of 12 and 50.,12*50-(5000*0.1),100
+35,complex_logic,What is the total of 3.5 times 400 plus 2.5 times 600?,3.5*400+2.5*600,2900
+36,large_scale,What is 12345 multiplied by 67?,12345*67,827115
+37,large_scale,Divide 987654 by 3.,987654/3,329218
+38,large_scale,Subtract 123456 from 1000000.,1000000-123456,876544
+39,decimals,Multiply 15.5 by the sum of 4.2 and 5.8.,15.5*(4.2+5.8),155
+40,decimals,Divide 156.25 by 12.5.,156.25/12.5,12.5
+41,multi_step,"Multiply 12 by 5, add 140, then divide the whole result by 4.",(12*5+140)/4,50
+42,multi_step,"Find the sum of 1024 and 512, then divide by the power of 2 at 4 (which is 16).",(1024+512)/16,96
+43,nested_2,"Take the product of 18 and 5, and add it to the quotient of 500 and 25.",18*5+(500/25),110
+44,nested_3,Subtract the sum of 45 and 55 from the product of 12 and the sum of 10 and 5.,12*(10+5)-(45+55),80
+45,complex_logic,What is 25 percent of the result of 4000 minus 800?,(4000-800)*0.25,800
+46,nested_2,Divide the difference of 1000 and 250 by the sum of 15 and 10.,(1000-250)/(15+10),30
+47,multi_step,"Add 75 to 125, multiply by 3, and subtract 100.",(75+125)*3-100,500
+48,large_scale,What is 999 multiplied by 888?,999*888,887112
+49,decimals,Multiply 0.125 by 800 and then add 10.5.,0.125*800+10.5,110.5
+50,nested_3,"Divide the sum of 120 and 180 by the product of 5 and 6, then add 90.",(120+180)/(5*6)+90,100
+51,complex_logic,"What is the product of 15 and 15, minus the product of 14 and 14?",15*15-14*14,29
+52,nested_2,Multiply the sum of 45 and 55 by the difference of 20 and 12.,(45+55)*(20-12),800
+53,multi_step,"Divide 144 by 12, multiply by 10, and subtract 50.",(144/12)*10-50,70
+54,large_scale,Subtract 45678 from the product of 500 and 100.,500*100-45678,4322
+55,decimals,What is 1.5 times the sum of 200.4 and 299.6?,1.5*(200.4+299.6),750
+56,nested_3,Subtract the quotient of 100 and 4 from the product of 12 and 12.,12*12-(100/4),119
+57,complex_logic,Find 20% of the difference between 5000 and 1000.,(5000-1000)*0.2,800
+58,nested_2,"Multiply the sum of 18, 22, and 60 by 5.",(18+22+60)*5,500
+59,multi_step,"Divide 1000 by 8, then add the result to the product of 15 and 5.",(1000/8)+(15*5),200
+60,large_scale,"What is 123456 plus 654321, then divided by 3?",(123456+654321)/3,259259
+61,decimals,What is 0.5 times 0.5 times 1000?,0.5*0.5*1000,250
+62,nested_3,Add the product of 20 and 30 to the product of 40 and 50.,20*30+40*50,2600
+63,complex_logic,"Divide the sum of 10, 20, 30, and 40 by 0.5.",(10+20+30+40)/0.5,200
+64,nested_2,"Multiply 25 by the difference of 100 and 88, then add 700.",25*(100-88)+700,1000
+65,multi_step,"Subtract 20 from 100, divide by 4, and multiply by 15.",((100-20)/4)*15,300
+66,large_scale,What is 88888 divided by 11?,88888/11,8080.727272727273
+67,nested_1,Multiply the sum of 123 and 456 by 0.,(123+456)*0,0
+68,decimals,"Subtract 15.75 from 100, then divide by 0.25.",(100-15.75)/0.25,337
+69,nested_3,What is the sum of the product of 5 and 20 and the product of 4 and 25?,5*20+4*25,200
+70,complex_logic,"Find the average of 120, 240, and 360, then multiply by 2.",((120+240+360)/3)*2,480
+71,nested_2,Subtract the sum of 15 and 25 from the product of 10 and 10.,10*10-(15+25),60
+72,multi_step,"Take 500, divide by 5, add 200, and subtract 50.",(500/5)+200-50,250
+73,large_scale,Multiply 1234 by 567.,1234*567,699678
+74,decimals,What is 1/4 of 1000 minus 50?,(1000/4)-50,200
+75,nested_3,Divide the sum of 500 and 500 by the difference of 100 and 50.,(500+500)/(100-50),20
+76,complex_logic,Multiply the difference of 100 and 50 by the sum of 2 and 3.,(100-50)*(2+3),250
+77,nested_2,Add the product of 12 and 12 to the product of 5 and 5.,12*12+5*5,169
+78,multi_step,"What is 1000 divided by 10, then divided by 10 again?",1000/10/10,10
+79,large_scale,Subtract 9876 from 20000.,20000-9876,10124
+80,decimals,What is 12.5% of 800?,800*0.125,100
+81,nested_3,"Multiply 10 by the sum of 5 and 5, then subtract 50.",10*(5+5)-50,50
+82,complex_logic,Divide 100 by 0.1 and then multiply by 0.1.,(100/0.1)*0.1,100
+83,nested_2,"What is the product of 5 and the sum of 10, 20, and 30?",5*(10+20+30),300
+84,multi_step,"Add 123 to 456, then subtract 78.",123+456-78,501
+85,large_scale,Multiply 1111 by 1111.,1111*1111,1234321
+86,decimals,"Subtract 0.5 from 1, then divide by 0.5.",(1-0.5)/0.5,1
+87,nested_3,Divide the product of 10 and 20 by the product of 2 and 5.,(10*20)/(2*5),20
+88,complex_logic,"Find the sum of the first five prime numbers (2,3,5,7,11) and multiply by 10.",(2+3+5+7+11)*10,280
+89,nested_2,Subtract 100 from the product of 15 and 15.,15*15-100,125
+90,multi_step,"Divide 500 by 2, then by 2, then by 5.",500/2/2/5,25
+91,large_scale,What is 1234567 divided by 7?,1234567/7,176366.7142857143
+92,decimals,What is 3.14 multiplied by 100?,3.14*100,314
+93,nested_3,Add 10 to the product of 5 and the sum of 4 and 6.,10+5*(4+6),60
+94,complex_logic,Multiply the sum of 1 and 2 by the sum of 3 and 4.,(1+2)*(3+4),21
+95,nested_2,Divide 1000 by the sum of 125 and 125.,1000/(125+125),4
+96,multi_step,"Take 100, add 200, subtract 50, multiply by 2.",(100+200-50)*2,500
+97,large_scale,What is 99999 plus 1?,99999+1,100000
+98,decimals,Divide 1 by 0.01.,1/0.01,100
+99,nested_3,Multiply the difference of 10 and 5 by the difference of 20 and 10.,(10-5)*(20-10),50
+100,complex_logic,What is the result of 100 divided by (5 minus 3) plus 50?,(100/(5-3))+50,100

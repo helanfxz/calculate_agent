@@ -1,0 +1,3079 @@
+Model: Dan-AiTuning/calculator_agent_qwen2.5_0.5b
+Mode: Two-level YAML checking (structural + overall)
+Total cases: 100
+Failed cases: 36
+Recovered cases: 0
+
+================================================================================
+FAILED CASES
+================================================================================
+
+[ID 4] nested_1
+Question: What is 5 times the sum of 123 and 456?
+Expected: 2895.0
+Predicted: 579.0 ✗
+Tool calls: 3
+Active tool calls: 1
+Retry count: 2
+Total steps: 6
+
+Reflection Process:
+
+  Attempt 0:
+  Check level: structural
+  Status: WARNING
+  Issues: Operation 'multiply' needs at least 2 operands, but only 1 provided
+
+  Model's full response:
+    <calculator>
+    operation: multiply
+    operands:
+      - operation: add
+        operands:
+          - 123
+          - 456
+    </calculator>
+
+  YAML extracted:
+    operation: multiply
+    operands:
+      - operation: add
+        operands:
+          - 123
+          - 456
+
+  Attempt 1:
+  Check level: overall
+  Status: FAILED
+  Issues: Numbers from question not used in any calculator call: ['5']
+
+  Model's full response:
+    The result of 5 times the sum of 123 and 456 is 579.0.
+
+  Attempt 1:
+  Check level: structural
+  Status: WARNING
+  Issues: Operation 'multiply' needs at least 2 operands, but only 1 provided
+
+  Model's full response:
+    <calculator>
+    operation: multiply
+    operands:
+      - operation: add
+        operands:
+          - 579.0
+          - 5
+    </calculator>
+
+  YAML extracted:
+    operation: multiply
+    operands:
+      - operation: add
+        operands:
+          - 579.0
+          - 5
+
+  Attempt 2:
+  Check level: overall
+  Status: FAILED
+  Issues: Numbers from question not used in any calculator call: ['123', '456']
+
+  Model's full response:
+    The result of adding 579.0 to 5 is 584.0.
+
+  Attempt 2:
+  Check level: structural
+  Status: WARNING
+  Issues: Operation 'multiply' needs at least 2 operands, but only 1 provided
+
+  Model's full response:
+    <calculator>
+    operation: multiply
+    operands:
+      - operation: add
+        operands:
+          - 123
+          - 456
+    </calculator>
+
+  YAML extracted:
+    operation: multiply
+    operands:
+      - operation: add
+        operands:
+          - 123
+          - 456
+
+--------------------------------------------------------------------------------
+
+[ID 9] nested_2
+Question: What is 3 times the result of 100 minus the product of 4 and 7?
+Expected: 216.0
+Predicted: -4.0 ✗
+Tool calls: 3
+Active tool calls: 1
+Retry count: 2
+Total steps: 6
+
+Reflection Process:
+
+  Attempt 0:
+  Check level: structural
+  Status: WARNING
+  Issues: Nested operand 2: Operation 'multiply' needs at least 2 operands, but only 1 provided
+
+  Model's full response:
+    <calculator>
+    operation: subtract
+    operands:
+      - operation: multiply
+        operands:
+          - 4
+          - 7
+      - operation: multiply
+        operands:
+          - 3
+    </calculator>
+
+  YAML extracted:
+    operation: subtract
+    operands:
+      - operation: multiply
+        operands:
+          - 4
+          - 7
+      - operation: multiply
+        operands:
+          - 3
+
+  Attempt 1:
+  Check level: overall
+  Status: FAILED
+  Issues: Numbers from question not used in any calculator call: ['100']
+
+  Model's full response:
+    3 times the result of 100 minus the product of 4 and 7 is 25.0.
+
+  Attempt 1:
+  Check level: structural
+  Status: WARNING
+  Issues: Nested operand 1: Operation 'multiply' needs at least 2 operands, but only 1 provided; Nested operand 2: Operation 'multiply' needs at least 2 operands, but only 1 provided
+
+  Model's full response:
+    <calculator>
+    operation: subtract
+    operands:
+      - operation: multiply
+        operands:
+          - 100
+      - operation: multiply
+        operands:
+          - 4
+    </calculator>
+
+  YAML extracted:
+    operation: subtract
+    operands:
+      - operation: multiply
+        operands:
+          - 100
+      - operation: multiply
+        operands:
+          - 4
+
+  Attempt 2:
+  Check level: overall
+  Status: FAILED
+  Issues: Numbers from question not used in any calculator call: ['3', '7']
+
+  Model's full response:
+    The result of 3 times the result of 100 minus the product of 4 and 7 is 96.0.
+
+  Attempt 2:
+  Check level: structural
+  Status: WARNING
+  Issues: Nested operand 1: Operation 'multiply' needs at least 2 operands, but only 1 provided; Nested operand 2: Operation 'multiply' needs at least 2 operands, but only 1 provided
+
+  Model's full response:
+    <calculator>
+    operation: subtract
+    operands:
+      - operation: multiply
+        operands:
+          - 3
+      - operation: multiply
+        operands:
+          - 7
+    </calculator>
+
+  YAML extracted:
+    operation: subtract
+    operands:
+      - operation: multiply
+        operands:
+          - 3
+      - operation: multiply
+        operands:
+          - 7
+
+--------------------------------------------------------------------------------
+
+[ID 22] nested_1
+Question: Divide 1575 by the difference between 100 and 25.
+Expected: 21.0
+Predicted: 59.0 ✗
+Tool calls: 2
+Active tool calls: 1
+Retry count: 1
+Total steps: 4
+
+Reflection Process:
+
+  Attempt 0:
+  Check level: structural
+  Status: WARNING
+  Issues: Operation 'divide' needs at least 2 operands, but only 1 provided
+
+  Model's full response:
+    <calculator>
+    operation: divide
+    operands:
+      - operation: subtract
+        operands:
+          - 100
+          - 25
+    </calculator>
+
+  YAML extracted:
+    operation: divide
+    operands:
+      - operation: subtract
+        operands:
+          - 100
+          - 25
+
+  Attempt 1:
+  Check level: overall
+  Status: FAILED
+  Issues: Numbers from question not used in any calculator call: ['1575']
+
+  Model's full response:
+    The result of dividing 1575 by the difference between 100 and 25 is 75.0.
+
+  Attempt 1:
+  Check level: structural
+  Status: WARNING
+  Issues: Nested operand 2: Operation 'subtract' needs at least 2 operands, but only 1 provided
+
+  Model's full response:
+    <calculator>
+    operation: divide
+    operands:
+      - operation: subtract
+        operands:
+          - 1575
+          - 100
+      - operation: subtract
+        operands:
+          - 25
+    </calculator>
+
+  YAML extracted:
+    operation: divide
+    operands:
+      - operation: subtract
+        operands:
+          - 1575
+          - 100
+      - operation: subtract
+        operands:
+          - 25
+
+--------------------------------------------------------------------------------
+
+[ID 23] nested_1
+Question: What is 15 percent of the sum of 1200 and 800?
+Expected: 300.0
+Predicted: 30000.0 ✗
+Tool calls: 1
+Active tool calls: 1
+Retry count: 0
+Total steps: 2
+
+Reflection Process:
+
+  Attempt 0:
+  Check level: structural
+  Status: WARNING
+  Issues: Nested operand 2: Operation 'multiply' needs at least 2 operands, but only 1 provided
+
+  Model's full response:
+    <calculator>
+    operation: multiply
+    operands:
+      - operation: add
+        operands:
+          - 1200
+          - 800
+      - operation: multiply
+        operands:
+          - 15
+    </calculator>
+
+  YAML extracted:
+    operation: multiply
+    operands:
+      - operation: add
+        operands:
+          - 1200
+          - 800
+      - operation: multiply
+        operands:
+          - 15
+
+--------------------------------------------------------------------------------
+
+[ID 26] nested_2
+Question: Subtract the sum of 125 and 75 from the product of 40 and 15.
+Expected: 400.0
+Predicted: 475.0 ✗
+Tool calls: 3
+Active tool calls: 1
+Retry count: 2
+Total steps: 6
+
+Reflection Process:
+
+  Attempt 0:
+  Check level: structural
+  Status: WARNING
+  Issues: Nested operand 2: Operation 'add' needs at least 2 operands, but only 1 provided
+
+  Model's full response:
+    <calculator>
+    operation: subtract
+    operands:
+      - operation: multiply
+        operands:
+          - 40
+          - 15
+      - operation: add
+        operands:
+          - 125
+    </calculator>
+
+  YAML extracted:
+    operation: subtract
+    operands:
+      - operation: multiply
+        operands:
+          - 40
+          - 15
+      - operation: add
+        operands:
+          - 125
+
+  Attempt 1:
+  Check level: overall
+  Status: FAILED
+  Issues: Numbers from question not used in any calculator call: ['75']
+
+  Model's full response:
+    Subtracting the sum of 125 and 75 from the product of 40 and 15 gives you 475.0.
+
+  Attempt 1:
+  Check level: structural
+  Status: WARNING
+  Issues: Operation 'subtract' needs at least 2 operands, but only 1 provided
+
+  Model's full response:
+    <calculator>
+    operation: subtract
+    operands:
+      - operation: add
+        operands:
+          - 125
+          - 75
+    </calculator>
+
+  YAML extracted:
+    operation: subtract
+    operands:
+      - operation: add
+        operands:
+          - 125
+          - 75
+
+  Attempt 2:
+  Check level: overall
+  Status: FAILED
+  Issues: Numbers from question not used in any calculator call: ['40', '15']
+  Warnings: Operations mentioned in question but not used: {'multiply'}
+
+  Model's full response:
+    Subtracting the sum of 125 and 75 from the product of 40 and 15 gives you 200.0.
+
+  Attempt 2:
+  Check level: structural
+  Status: WARNING
+  Issues: Nested operand 2: Operation 'subtract' needs at least 2 operands, but only 1 provided
+
+  Model's full response:
+    <calculator>
+    operation: subtract
+    operands:
+      - operation: multiply
+        operands:
+          - 40
+          - 15
+      - operation: subtract
+        operands:
+          - 125
+    </calculator>
+
+  YAML extracted:
+    operation: subtract
+    operands:
+      - operation: multiply
+        operands:
+          - 40
+          - 15
+      - operation: subtract
+        operands:
+          - 125
+
+  Attempt 2:
+  Check level: overall
+  Status: WARNING
+  Issues: Operations mentioned in question but not used: {'add'}
+
+  Model's full response:
+    Subtracting the sum of 125 and 75 from the product of 40 and 15 gives you 475.0.
+
+--------------------------------------------------------------------------------
+
+[ID 28] nested_2
+Question: What is the square of the sum of 12 and 13?
+Expected: 625.0
+Predicted: 2769.0 ✗
+Tool calls: 1
+Active tool calls: 1
+Retry count: 2
+Total steps: 4
+
+Reflection Process:
+
+  Attempt 1:
+  Check level: structural
+  Status: FAILED
+  Issues: Nested operand 2: Unsupported operation 'square'. Allowed operations: ['add', 'divide', 'multiply', 'subtract']; Missing 'operands' key
+
+  Model's full response:
+    <calculator>
+    operation: "multiply"
+    operands:
+      - operation: add
+        operands:
+          - 12
+          - 13
+      - operation: square
+    </calculator>
+
+  YAML extracted:
+    operation: "multiply"
+    operands:
+      - operation: add
+        operands:
+          - 12
+          - 13
+      - operation: square
+
+  Attempt 2:
+  Check level: structural
+  Status: FAILED
+  Issues: Nested operand 2: Unsupported operation 'square'. Allowed operations: ['add', 'divide', 'multiply', 'subtract']; Missing 'operands' key
+
+  Model's full response:
+    <calculator>
+    operation: "multiply"
+    operands:
+      - operation: add
+        operands:
+          - 12
+          - 13
+      - operation: square
+    </calculator>
+
+  YAML extracted:
+    operation: "multiply"
+    operands:
+      - operation: add
+        operands:
+          - 12
+          - 13
+      - operation: square
+
+  Attempt 3:
+  Check level: structural
+  Status: FAILED_MAX_RETRIES
+  Issues: Nested operand 2: Unsupported operation 'square'. Allowed operations: ['add', 'divide', 'multiply', 'subtract']; Missing 'operands' key
+
+  Model's full response:
+    <calculator>
+    operation: "multiply"
+    operands:
+      - operation: add
+        operands:
+          - 12
+          - 13
+      - operation: square
+    </calculator>
+
+  YAML extracted:
+    operation: "multiply"
+    operands:
+      - operation: add
+        operands:
+          - 12
+          - 13
+      - operation: square
+
+--------------------------------------------------------------------------------
+
+[ID 29] nested_3
+Question: Divide 4800 by the product of 4 and the sum of 15 and 10.
+Expected: 48.0
+Predicted: 1120.0 ✗
+Tool calls: 1
+Active tool calls: 1
+Retry count: 0
+Total steps: 2
+
+Reflection Process:
+
+  Attempt 0:
+  Check level: structural
+  Status: WARNING
+  Issues: Nested operand 2: Nested operand 2: Operation 'add' needs at least 2 operands, but only 1 provided
+
+  Model's full response:
+    <calculator>
+    operation: divide
+    operands:
+      - operation: multiply
+        operands:
+          - 4800
+          - operation: add
+            operands:
+              - 4
+              - 10
+      - operation: multiply
+        operands:
+          - 4
+          - operation: add
+            operands:
+              - 15
+    </calculator>
+
+  YAML extracted:
+    operation: divide
+    operands:
+      - operation: multiply
+        operands:
+          - 4800
+          - operation: add
+            operands:
+              - 4
+              - 10
+      - operation: multiply
+        operands:
+          - 4
+          - operation: add
+            operands:
+              - 15
+
+--------------------------------------------------------------------------------
+
+[ID 30] nested_3
+Question: Multiply the difference of 200 and 50 by the sum of 12 and 8, then divide by 10.
+Expected: 300.0
+Predicted: 500.0 ✗
+Tool calls: 3
+Active tool calls: 1
+Retry count: 2
+Total steps: 6
+
+Reflection Process:
+
+  Attempt 1:
+  Check level: overall
+  Status: FAILED
+  Issues: Numbers from question not used in any calculator call: ['10']
+  Warnings: Operations mentioned in question but not used: {'multiply'}
+
+  Model's full response:
+    Answer: 7.5
+
+  Attempt 2:
+  Check level: overall
+  Status: FAILED
+  Issues: Numbers from question not used in any calculator call: ['200', '50', '12', '8']
+  Warnings: Operations mentioned in question but not used: {'divide'}
+
+  Model's full response:
+    Answer: 0.0
+
+  Attempt 2:
+  Check level: overall
+  Status: WARNING
+  Issues: Operations mentioned in question but not used: {'subtract'}
+
+  Model's full response:
+    Answer: 500.0
+
+--------------------------------------------------------------------------------
+
+[ID 31] nested_3
+Question: Subtract the product of 15 and 4 from the result of 1200 divided by 6.
+Expected: 140.0
+Predicted: -140.0 ✗
+Tool calls: 1
+Active tool calls: 1
+Retry count: 0
+Total steps: 2
+
+No reflection triggered
+
+--------------------------------------------------------------------------------
+
+[ID 33] complex_logic
+Question: Divide the sum of 456 and 544 by 20, then multiply by the sum of 5 and 7.
+Expected: 600.0
+Predicted: 4.166666666666667 ✗
+Tool calls: 1
+Active tool calls: 1
+Retry count: 0
+Total steps: 2
+
+Reflection Process:
+
+  Attempt 0:
+  Check level: structural
+  Status: WARNING
+  Issues: Operation 'multiply' needs at least 2 operands, but only 1 provided
+
+  Model's full response:
+    <calculator>
+    operation: multiply
+    operands:
+      - operation: divide
+        operands:
+          - operation: add
+            operands:
+              - 456
+              - 544
+          - operation: multiply
+            operands:
+              - 20
+              - operation: add
+                operands:
+                  - 5
+                  - 7
+    </calculator>
+
+  YAML extracted:
+    operation: multiply
+    operands:
+      - operation: divide
+        operands:
+          - operation: add
+            operands:
+              - 456
+              - 544
+          - operation: multiply
+            operands:
+              - 20
+              - operation: add
+                operands:
+                  - 5
+                  - 7
+
+--------------------------------------------------------------------------------
+
+[ID 34] complex_logic
+Question: Subtract 10% of 5000 from the product of 12 and 50.
+Expected: 100.0
+Predicted: None ✗
+Tool calls: 8
+Active tool calls: 8
+Retry count: 2
+Total steps: 10
+
+Reflection Process:
+
+  Attempt 1:
+  Check level: structural
+  Status: FAILED
+  Issues: Nested operand 2: Operand 1 must be a number or nested operation, got str
+  Warnings: Nested operand 2: Operation 'subtract' needs at least 2 operands, but only 1 provided
+
+  Model's full response:
+    <calculator>
+    operation: subtract
+    operands:
+      - operation: multiply
+        operands:
+          - 12
+          - 50
+      - operation: subtract
+        operands:
+          - 0.10 * 5000
+    </calculator>
+
+  YAML extracted:
+    operation: subtract
+    operands:
+      - operation: multiply
+        operands:
+          - 12
+          - 50
+      - operation: subtract
+        operands:
+          - 0.10 * 5000
+
+  Attempt 2:
+  Check level: structural
+  Status: FAILED
+  Issues: Nested operand 2: Operand 1 must be a number or nested operation, got str
+  Warnings: Nested operand 2: Operation 'subtract' needs at least 2 operands, but only 1 provided
+
+  Model's full response:
+    <calculator>
+    operation: subtract
+    operands:
+      - operation: multiply
+        operands:
+          - 12
+          - 50
+      - operation: subtract
+        operands:
+          - 0.10 * 5000
+    </calculator>
+
+  YAML extracted:
+    operation: subtract
+    operands:
+      - operation: multiply
+        operands:
+          - 12
+          - 50
+      - operation: subtract
+        operands:
+          - 0.10 * 5000
+
+  Attempt 3:
+  Check level: structural
+  Status: FAILED_MAX_RETRIES
+  Issues: Nested operand 2: Operand 1 must be a number or nested operation, got str
+  Warnings: Nested operand 2: Operation 'subtract' needs at least 2 operands, but only 1 provided
+
+  Model's full response:
+    <calculator>
+    operation: subtract
+    operands:
+      - operation: multiply
+        operands:
+          - 12
+          - 50
+      - operation: subtract
+        operands:
+          - 0.10 * 5000
+    </calculator>
+
+  YAML extracted:
+    operation: subtract
+    operands:
+      - operation: multiply
+        operands:
+          - 12
+          - 50
+      - operation: subtract
+        operands:
+          - 0.10 * 5000
+
+  Attempt 3:
+  Check level: structural
+  Status: FAILED_MAX_RETRIES
+  Issues: Nested operand 2: Operand 1 must be a number or nested operation, got str
+  Warnings: Nested operand 2: Operation 'subtract' needs at least 2 operands, but only 1 provided
+
+  Model's full response:
+    <calculator>
+    operation: subtract
+    operands:
+      - operation: multiply
+        operands:
+          - 12
+          - 50
+      - operation: subtract
+        operands:
+          - 0.10 * 5000
+    </calculator>
+
+  YAML extracted:
+    operation: subtract
+    operands:
+      - operation: multiply
+        operands:
+          - 12
+          - 50
+      - operation: subtract
+        operands:
+          - 0.10 * 5000
+
+  Attempt 3:
+  Check level: structural
+  Status: FAILED_MAX_RETRIES
+  Issues: Nested operand 2: Operand 1 must be a number or nested operation, got str
+  Warnings: Nested operand 2: Operation 'subtract' needs at least 2 operands, but only 1 provided
+
+  Model's full response:
+    <calculator>
+    operation: subtract
+    operands:
+      - operation: multiply
+        operands:
+          - 12
+          - 50
+      - operation: subtract
+        operands:
+          - 0.10 * 5000
+    </calculator>
+
+  YAML extracted:
+    operation: subtract
+    operands:
+      - operation: multiply
+        operands:
+          - 12
+          - 50
+      - operation: subtract
+        operands:
+          - 0.10 * 5000
+
+  Attempt 3:
+  Check level: structural
+  Status: FAILED_MAX_RETRIES
+  Issues: Nested operand 2: Operand 1 must be a number or nested operation, got str
+  Warnings: Nested operand 2: Operation 'subtract' needs at least 2 operands, but only 1 provided
+
+  Model's full response:
+    <calculator>
+    operation: subtract
+    operands:
+      - operation: multiply
+        operands:
+          - 12
+          - 50
+      - operation: subtract
+        operands:
+          - 0.10 * 5000
+    </calculator>
+
+  YAML extracted:
+    operation: subtract
+    operands:
+      - operation: multiply
+        operands:
+          - 12
+          - 50
+      - operation: subtract
+        operands:
+          - 0.10 * 5000
+
+  Attempt 3:
+  Check level: structural
+  Status: FAILED_MAX_RETRIES
+  Issues: Nested operand 2: Operand 1 must be a number or nested operation, got str
+  Warnings: Nested operand 2: Operation 'subtract' needs at least 2 operands, but only 1 provided
+
+  Model's full response:
+    <calculator>
+    operation: subtract
+    operands:
+      - operation: multiply
+        operands:
+          - 12
+          - 50
+      - operation: subtract
+        operands:
+          - 0.10 * 5000
+    </calculator>
+
+  YAML extracted:
+    operation: subtract
+    operands:
+      - operation: multiply
+        operands:
+          - 12
+          - 50
+      - operation: subtract
+        operands:
+          - 0.10 * 5000
+
+  Attempt 3:
+  Check level: structural
+  Status: FAILED_MAX_RETRIES
+  Issues: Nested operand 2: Operand 1 must be a number or nested operation, got str
+  Warnings: Nested operand 2: Operation 'subtract' needs at least 2 operands, but only 1 provided
+
+  Model's full response:
+    <calculator>
+    operation: subtract
+    operands:
+      - operation: multiply
+        operands:
+          - 12
+          - 50
+      - operation: subtract
+        operands:
+          - 0.10 * 5000
+    </calculator>
+
+  YAML extracted:
+    operation: subtract
+    operands:
+      - operation: multiply
+        operands:
+          - 12
+          - 50
+      - operation: subtract
+        operands:
+          - 0.10 * 5000
+
+  Attempt 3:
+  Check level: structural
+  Status: FAILED_MAX_RETRIES
+  Issues: Nested operand 2: Operand 1 must be a number or nested operation, got str
+  Warnings: Nested operand 2: Operation 'subtract' needs at least 2 operands, but only 1 provided
+
+  Model's full response:
+    <calculator>
+    operation: subtract
+    operands:
+      - operation: multiply
+        operands:
+          - 12
+          - 50
+      - operation: subtract
+        operands:
+          - 0.10 * 5000
+    </calculator>
+
+  YAML extracted:
+    operation: subtract
+    operands:
+      - operation: multiply
+        operands:
+          - 12
+          - 50
+      - operation: subtract
+        operands:
+          - 0.10 * 5000
+
+  Attempt 3:
+  Check level: structural
+  Status: FAILED_MAX_RETRIES
+  Issues: Nested operand 2: Operand 1 must be a number or nested operation, got str
+  Warnings: Nested operand 2: Operation 'subtract' needs at least 2 operands, but only 1 provided
+
+  Model's full response:
+    <calculator>
+    operation: subtract
+    operands:
+      - operation: multiply
+        operands:
+          - 12
+          - 50
+      - operation: subtract
+        operands:
+          - 0.10 * 5000
+    </calculator>
+
+  YAML extracted:
+    operation: subtract
+    operands:
+      - operation: multiply
+        operands:
+          - 12
+          - 50
+      - operation: subtract
+        operands:
+          - 0.10 * 5000
+
+--------------------------------------------------------------------------------
+
+[ID 41] multi_step
+Question: Multiply 12 by 5, add 140, then divide the whole result by 4.
+Expected: 50.0
+Predicted: 204.0 ✗
+Tool calls: 1
+Active tool calls: 1
+Retry count: 0
+Total steps: 2
+
+Reflection Process:
+
+  Attempt 0:
+  Check level: structural
+  Status: WARNING
+  Issues: Nested operand 2: Operation 'add' needs at least 2 operands, but only 1 provided; Nested operand 3: Operation 'divide' needs at least 2 operands, but only 1 provided
+
+  Model's full response:
+    <calculator>
+    operation: "add"
+    operands:
+      - operation: multiply
+        operands:
+          - 12
+          - 5
+      - operation: add
+        operands:
+          - 140
+      - operation: divide
+        operands:
+          - 4
+    </calculator>
+
+  YAML extracted:
+    operation: "add"
+    operands:
+      - operation: multiply
+        operands:
+          - 12
+          - 5
+      - operation: add
+        operands:
+          - 140
+      - operation: divide
+        operands:
+          - 4
+
+--------------------------------------------------------------------------------
+
+[ID 42] multi_step
+Question: Find the sum of 1024 and 512, then divide by the power of 2 at 4 (which is 16).
+Expected: 96.0
+Predicted: None ✗
+Tool calls: 8
+Active tool calls: 8
+Retry count: 2
+Total steps: 10
+
+Reflection Process:
+
+  Attempt 1:
+  Check level: structural
+  Status: FAILED
+  Issues: Nested operand 2: Unsupported operation 'power'. Allowed operations: ['add', 'divide', 'multiply', 'subtract']
+
+  Model's full response:
+    <calculator>
+    operation: divide
+    operands:
+      - operation: add
+        operands:
+          - 1024
+          - 512
+      - operation: power
+        operands:
+          - 2
+          - 16
+    </calculator>
+
+  YAML extracted:
+    operation: divide
+    operands:
+      - operation: add
+        operands:
+          - 1024
+          - 512
+      - operation: power
+        operands:
+          - 2
+          - 16
+
+  Attempt 2:
+  Check level: structural
+  Status: FAILED
+  Issues: Nested operand 2: Unsupported operation 'power'. Allowed operations: ['add', 'divide', 'multiply', 'subtract']
+
+  Model's full response:
+    <calculator>
+    operation: divide
+    operands:
+      - operation: add
+        operands:
+          - 1024
+          - 512
+      - operation: power
+        operands:
+          - 2
+          - 16
+    </calculator>
+
+  YAML extracted:
+    operation: divide
+    operands:
+      - operation: add
+        operands:
+          - 1024
+          - 512
+      - operation: power
+        operands:
+          - 2
+          - 16
+
+  Attempt 3:
+  Check level: structural
+  Status: FAILED_MAX_RETRIES
+  Issues: Nested operand 2: Unsupported operation 'power'. Allowed operations: ['add', 'divide', 'multiply', 'subtract']
+
+  Model's full response:
+    <calculator>
+    operation: divide
+    operands:
+      - operation: add
+        operands:
+          - 1024
+          - 512
+      - operation: power
+        operands:
+          - 2
+          - 16
+    </calculator>
+
+  YAML extracted:
+    operation: divide
+    operands:
+      - operation: add
+        operands:
+          - 1024
+          - 512
+      - operation: power
+        operands:
+          - 2
+          - 16
+
+  Attempt 3:
+  Check level: structural
+  Status: FAILED_MAX_RETRIES
+  Issues: Nested operand 2: Unsupported operation 'power'. Allowed operations: ['add', 'divide', 'multiply', 'subtract']
+
+  Model's full response:
+    <calculator>
+    operation: divide
+    operands:
+      - operation: add
+        operands:
+          - 1024
+          - 512
+      - operation: power
+        operands:
+          - 2
+          - 16
+    </calculator>
+
+  YAML extracted:
+    operation: divide
+    operands:
+      - operation: add
+        operands:
+          - 1024
+          - 512
+      - operation: power
+        operands:
+          - 2
+          - 16
+
+  Attempt 3:
+  Check level: structural
+  Status: FAILED_MAX_RETRIES
+  Issues: Nested operand 2: Unsupported operation 'power'. Allowed operations: ['add', 'divide', 'multiply', 'subtract']
+
+  Model's full response:
+    <calculator>
+    operation: divide
+    operands:
+      - operation: add
+        operands:
+          - 1024
+          - 512
+      - operation: power
+        operands:
+          - 2
+          - 16
+    </calculator>
+
+  YAML extracted:
+    operation: divide
+    operands:
+      - operation: add
+        operands:
+          - 1024
+          - 512
+      - operation: power
+        operands:
+          - 2
+          - 16
+
+  Attempt 3:
+  Check level: structural
+  Status: FAILED_MAX_RETRIES
+  Issues: Nested operand 2: Unsupported operation 'power'. Allowed operations: ['add', 'divide', 'multiply', 'subtract']
+
+  Model's full response:
+    <calculator>
+    operation: divide
+    operands:
+      - operation: add
+        operands:
+          - 1024
+          - 512
+      - operation: power
+        operands:
+          - 2
+          - 16
+    </calculator>
+
+  YAML extracted:
+    operation: divide
+    operands:
+      - operation: add
+        operands:
+          - 1024
+          - 512
+      - operation: power
+        operands:
+          - 2
+          - 16
+
+  Attempt 3:
+  Check level: structural
+  Status: FAILED_MAX_RETRIES
+  Issues: Nested operand 2: Unsupported operation 'power'. Allowed operations: ['add', 'divide', 'multiply', 'subtract']
+
+  Model's full response:
+    <calculator>
+    operation: divide
+    operands:
+      - operation: add
+        operands:
+          - 1024
+          - 512
+      - operation: power
+        operands:
+          - 2
+          - 16
+    </calculator>
+
+  YAML extracted:
+    operation: divide
+    operands:
+      - operation: add
+        operands:
+          - 1024
+          - 512
+      - operation: power
+        operands:
+          - 2
+          - 16
+
+  Attempt 3:
+  Check level: structural
+  Status: FAILED_MAX_RETRIES
+  Issues: Nested operand 2: Unsupported operation 'power'. Allowed operations: ['add', 'divide', 'multiply', 'subtract']
+
+  Model's full response:
+    <calculator>
+    operation: divide
+    operands:
+      - operation: add
+        operands:
+          - 1024
+          - 512
+      - operation: power
+        operands:
+          - 2
+          - 16
+    </calculator>
+
+  YAML extracted:
+    operation: divide
+    operands:
+      - operation: add
+        operands:
+          - 1024
+          - 512
+      - operation: power
+        operands:
+          - 2
+          - 16
+
+  Attempt 3:
+  Check level: structural
+  Status: FAILED_MAX_RETRIES
+  Issues: Nested operand 2: Unsupported operation 'power'. Allowed operations: ['add', 'divide', 'multiply', 'subtract']
+
+  Model's full response:
+    <calculator>
+    operation: divide
+    operands:
+      - operation: add
+        operands:
+          - 1024
+          - 512
+      - operation: power
+        operands:
+          - 2
+          - 16
+    </calculator>
+
+  YAML extracted:
+    operation: divide
+    operands:
+      - operation: add
+        operands:
+          - 1024
+          - 512
+      - operation: power
+        operands:
+          - 2
+          - 16
+
+  Attempt 3:
+  Check level: structural
+  Status: FAILED_MAX_RETRIES
+  Issues: Nested operand 2: Unsupported operation 'power'. Allowed operations: ['add', 'divide', 'multiply', 'subtract']
+
+  Model's full response:
+    <calculator>
+    operation: divide
+    operands:
+      - operation: add
+        operands:
+          - 1024
+          - 512
+      - operation: power
+        operands:
+          - 2
+          - 16
+    </calculator>
+
+  YAML extracted:
+    operation: divide
+    operands:
+      - operation: add
+        operands:
+          - 1024
+          - 512
+      - operation: power
+        operands:
+          - 2
+          - 16
+
+--------------------------------------------------------------------------------
+
+[ID 44] nested_3
+Question: Subtract the sum of 45 and 55 from the product of 12 and the sum of 10 and 5.
+Expected: 80.0
+Predicted: -18.0 ✗
+Tool calls: 3
+Active tool calls: 1
+Retry count: 2
+Total steps: 6
+
+Reflection Process:
+
+  Attempt 0:
+  Check level: structural
+  Status: WARNING
+  Issues: Nested operand 2: Operation 'add' needs at least 2 operands, but only 1 provided
+
+  Model's full response:
+    <calculator>
+    operation: subtract
+    operands:
+      - operation: multiply
+        operands:
+          - 12
+          - operation: add
+            operands:
+              - 10
+              - 5
+      - operation: add
+        operands:
+          - 45
+    </calculator>
+
+  YAML extracted:
+    operation: subtract
+    operands:
+      - operation: multiply
+        operands:
+          - 12
+          - operation: add
+            operands:
+              - 10
+              - 5
+      - operation: add
+        operands:
+          - 45
+
+  Attempt 1:
+  Check level: overall
+  Status: FAILED
+  Issues: Numbers from question not used in any calculator call: ['55']
+
+  Model's full response:
+    Subtracting the sum of 45 and 55 from the product of 12 and the sum of 10 and 5 gives you 135.0.
+
+  Attempt 1:
+  Check level: structural
+  Status: WARNING
+  Issues: Nested operand 2: Operation 'add' needs at least 2 operands, but only 1 provided
+
+  Model's full response:
+    <calculator>
+    operation: subtract
+    operands:
+      - operation: add
+        operands:
+          - 12
+          - operation: add
+            operands:
+              - 10
+              - 5
+      - operation: add
+        operands:
+          - 45
+    </calculator>
+
+  YAML extracted:
+    operation: subtract
+    operands:
+      - operation: add
+        operands:
+          - 12
+          - operation: add
+            operands:
+              - 10
+              - 5
+      - operation: add
+        operands:
+          - 45
+
+  Attempt 2:
+  Check level: overall
+  Status: FAILED
+  Issues: Numbers from question not used in any calculator call: ['55']
+  Warnings: Operations mentioned in question but not used: {'multiply'}
+
+  Model's full response:
+    Subtracting the sum of 45 and 55 from the product of 12 and the sum of 10 and 5 gives you -18.0.
+
+  Attempt 2:
+  Check level: structural
+  Status: WARNING
+  Issues: Nested operand 2: Operation 'add' needs at least 2 operands, but only 1 provided
+
+  Model's full response:
+    <calculator>
+    operation: subtract
+    operands:
+      - operation: add
+        operands:
+          - 12
+          - operation: add
+            operands:
+              - 10
+              - 5
+      - operation: add
+        operands:
+          - 45
+    </calculator>
+
+  YAML extracted:
+    operation: subtract
+    operands:
+      - operation: add
+        operands:
+          - 12
+          - operation: add
+            operands:
+              - 10
+              - 5
+      - operation: add
+        operands:
+          - 45
+
+  Attempt 2:
+  Check level: overall
+  Status: WARNING
+  Issues: Operations mentioned in question but not used: {'multiply'}
+
+  Model's full response:
+    Subtracting the sum of 45 and 55 from the product of 12 and the sum of 10 and 5 gives you -18.0.
+
+--------------------------------------------------------------------------------
+
+[ID 45] complex_logic
+Question: What is 25 percent of the result of 4000 minus 800?
+Expected: 800.0
+Predicted: 3199975.0 ✗
+Tool calls: 1
+Active tool calls: 1
+Retry count: 0
+Total steps: 2
+
+Reflection Process:
+
+  Attempt 0:
+  Check level: structural
+  Status: WARNING
+  Issues: Nested operand 2: Operation 'subtract' needs at least 2 operands, but only 1 provided
+
+  Model's full response:
+    <calculator>
+    operation: subtract
+    operands:
+      - operation: multiply
+        operands:
+          - 4000
+          - 800
+      - operation: subtract
+        operands:
+          - 25
+    </calculator>
+
+  YAML extracted:
+    operation: subtract
+    operands:
+      - operation: multiply
+        operands:
+          - 4000
+          - 800
+      - operation: subtract
+        operands:
+          - 25
+
+--------------------------------------------------------------------------------
+
+[ID 47] multi_step
+Question: Add 75 to 125, multiply by 3, and subtract 100.
+Expected: 500.0
+Predicted: 61800.0 ✗
+Tool calls: 1
+Active tool calls: 1
+Retry count: 0
+Total steps: 2
+
+Reflection Process:
+
+  Attempt 0:
+  Check level: overall
+  Status: WARNING
+  Issues: Operations mentioned in question but not used: {'subtract'}
+
+  Model's full response:
+    Answer: 61800.0
+
+--------------------------------------------------------------------------------
+
+[ID 49] decimals
+Question: Multiply 0.125 by 800 and then add 10.5.
+Expected: 110.5
+Predicted: 20.5 ✗
+Tool calls: 1
+Active tool calls: 1
+Retry count: 0
+Total steps: 2
+
+Reflection Process:
+
+  Attempt 0:
+  Check level: structural
+  Status: WARNING
+  Issues: Nested operand 2: Operation 'add' needs at least 2 operands, but only 1 provided
+
+  Model's full response:
+    <calculator>
+    operation: add
+    operands:
+      - operation: multiply
+        operands:
+          - 0.125
+          - 800
+      - operation: add
+        operands:
+          - 10.5
+    </calculator>
+
+  YAML extracted:
+    operation: add
+    operands:
+      - operation: multiply
+        operands:
+          - 0.125
+          - 800
+      - operation: add
+        operands:
+          - 10.5
+
+--------------------------------------------------------------------------------
+
+[ID 50] nested_3
+Question: Divide the sum of 120 and 180 by the product of 5 and 6, then add 90.
+Expected: 100.0
+Predicted: 330.0 ✗
+Tool calls: 3
+Active tool calls: 1
+Retry count: 2
+Total steps: 6
+
+Reflection Process:
+
+  Attempt 0:
+  Check level: structural
+  Status: WARNING
+  Issues: Operation 'divide' needs at least 2 operands, but only 1 provided
+
+  Model's full response:
+    <calculator>
+    operation: divide
+    operands:
+      - operation: add
+        operands:
+          - operation: add
+            operands:
+              - 120
+              - 180
+          - operation: multiply
+            operands:
+              - 5
+              - 6
+    </calculator>
+
+  YAML extracted:
+    operation: divide
+    operands:
+      - operation: add
+        operands:
+          - operation: add
+            operands:
+              - 120
+              - 180
+          - operation: multiply
+            operands:
+              - 5
+              - 6
+
+  Attempt 1:
+  Check level: overall
+  Status: FAILED
+  Issues: Numbers from question not used in any calculator call: ['90']
+
+  Model's full response:
+    Answer: 330.0
+
+  Attempt 1:
+  Check level: structural
+  Status: WARNING
+  Issues: Operation 'add' needs at least 2 operands, but only 1 provided
+
+  Model's full response:
+    <calculator>
+    operation: add
+    operands:
+      - operation: subtract
+        operands:
+          - 90
+          - 330.0
+    </calculator>
+
+  YAML extracted:
+    operation: add
+    operands:
+      - operation: subtract
+        operands:
+          - 90
+          - 330.0
+
+  Attempt 2:
+  Check level: overall
+  Status: FAILED
+  Issues: Numbers from question not used in any calculator call: ['120', '180', '5', '6']
+  Warnings: Operations mentioned in question but not used: {'divide', 'multiply'}
+
+  Model's full response:
+    Answer: -240.0
+
+  Attempt 2:
+  Check level: overall
+  Status: WARNING
+  Issues: Operations mentioned in question but not used: {'divide'}
+
+  Model's full response:
+    Answer: 330.0
+
+--------------------------------------------------------------------------------
+
+[ID 53] multi_step
+Question: Divide 144 by 12, multiply by 10, and subtract 50.
+Expected: 70.0
+Predicted: 6000.0 ✗
+Tool calls: 1
+Active tool calls: 1
+Retry count: 0
+Total steps: 2
+
+Reflection Process:
+
+  Attempt 0:
+  Check level: structural
+  Status: WARNING
+  Issues: Nested operand 2: Operation 'multiply' needs at least 2 operands, but only 1 provided; Nested operand 3: Operation 'subtract' needs at least 2 operands, but only 1 provided
+
+  Model's full response:
+    <calculator>
+    operation: multiply
+    operands:
+      - operation: divide
+        operands:
+          - 144
+          - 12
+      - operation: multiply
+        operands:
+          - 10
+      - operation: subtract
+        operands:
+          - 50
+    </calculator>
+
+  YAML extracted:
+    operation: multiply
+    operands:
+      - operation: divide
+        operands:
+          - 144
+          - 12
+      - operation: multiply
+        operands:
+          - 10
+      - operation: subtract
+        operands:
+          - 50
+
+--------------------------------------------------------------------------------
+
+[ID 56] nested_3
+Question: Subtract the quotient of 100 and 4 from the product of 12 and 12.
+Expected: 119.0
+Predicted: 1197.0 ✗
+Tool calls: 1
+Active tool calls: 1
+Retry count: 0
+Total steps: 2
+
+No reflection triggered
+
+--------------------------------------------------------------------------------
+
+[ID 57] complex_logic
+Question: Find 20% of the difference between 5000 and 1000.
+Expected: 800.0
+Predicted: 99000.0 ✗
+Tool calls: 1
+Active tool calls: 1
+Retry count: 0
+Total steps: 2
+
+Reflection Process:
+
+  Attempt 0:
+  Check level: structural
+  Status: WARNING
+  Issues: Nested operand 2: Operation 'subtract' needs at least 2 operands, but only 1 provided
+
+  Model's full response:
+    <calculator>
+    operation: subtract
+    operands:
+      - operation: multiply
+        operands:
+          - 20
+          - 5000
+      - operation: subtract
+        operands:
+          - 1000
+    </calculator>
+
+  YAML extracted:
+    operation: subtract
+    operands:
+      - operation: multiply
+        operands:
+          - 20
+          - 5000
+      - operation: subtract
+        operands:
+          - 1000
+
+--------------------------------------------------------------------------------
+
+[ID 64] nested_2
+Question: Multiply 25 by the difference of 100 and 88, then add 700.
+Expected: 1000.0
+Predicted: 8800.0 ✗
+Tool calls: 3
+Active tool calls: 1
+Retry count: 2
+Total steps: 6
+
+Reflection Process:
+
+  Attempt 1:
+  Check level: overall
+  Status: FAILED
+  Issues: Numbers from question not used in any calculator call: ['700']
+  Warnings: Operations mentioned in question but not used: {'add'}
+
+  Model's full response:
+    Answer: 300.0
+
+  Attempt 1:
+  Check level: structural
+  Status: WARNING
+  Issues: Nested operand 2: Operation 'subtract' needs at least 2 operands, but only 1 provided
+
+  Model's full response:
+    <calculator>
+    operation: add
+    operands:
+      - 25
+      - operation: subtract
+        operands:
+          - 700
+    </calculator>
+
+  YAML extracted:
+    operation: add
+    operands:
+      - 25
+      - operation: subtract
+        operands:
+          - 700
+
+  Attempt 2:
+  Check level: overall
+  Status: FAILED
+  Issues: Numbers from question not used in any calculator call: ['100', '88']
+  Warnings: Operations mentioned in question but not used: {'multiply'}
+
+  Model's full response:
+    Answer: 725.0
+
+  Attempt 2:
+  Check level: structural
+  Status: WARNING
+  Issues: Nested operand 2: Operation 'subtract' needs at least 2 operands, but only 1 provided
+
+  Model's full response:
+    <calculator>
+    operation: multiply
+    operands:
+      - 100
+      - operation: subtract
+        operands:
+          - 88
+    </calculator>
+
+  YAML extracted:
+    operation: multiply
+    operands:
+      - 100
+      - operation: subtract
+        operands:
+          - 88
+
+  Attempt 2:
+  Check level: overall
+  Status: WARNING
+  Issues: Operations mentioned in question but not used: {'add'}
+
+  Model's full response:
+    Answer: 8800.0
+
+--------------------------------------------------------------------------------
+
+[ID 65] multi_step
+Question: Subtract 20 from 100, divide by 4, and multiply by 15.
+Expected: 300.0
+Predicted: 4800.0 ✗
+Tool calls: 1
+Active tool calls: 1
+Retry count: 0
+Total steps: 2
+
+Reflection Process:
+
+  Attempt 0:
+  Check level: structural
+  Status: WARNING
+  Issues: Nested operand 2: Operation 'divide' needs at least 2 operands, but only 1 provided; Nested operand 3: Operation 'multiply' needs at least 2 operands, but only 1 provided
+
+  Model's full response:
+    <calculator>
+    operation: multiply
+    operands:
+      - operation: subtract
+        operands:
+          - 100
+          - 20
+      - operation: divide
+        operands:
+          - 4
+      - operation: multiply
+        operands:
+          - 15
+    </calculator>
+
+  YAML extracted:
+    operation: multiply
+    operands:
+      - operation: subtract
+        operands:
+          - 100
+          - 20
+      - operation: divide
+        operands:
+          - 4
+      - operation: multiply
+        operands:
+          - 15
+
+--------------------------------------------------------------------------------
+
+[ID 67] nested_1
+Question: Multiply the sum of 123 and 456 by 0.
+Expected: 0.0
+Predicted: None ✗
+Tool calls: 8
+Active tool calls: 8
+Retry count: 2
+Total steps: 10
+
+Reflection Process:
+
+  Attempt 1:
+  Check level: structural
+  Status: FAILED
+  Issues: Nested operand 2: Unsupported operation 'zero'. Allowed operations: ['add', 'divide', 'multiply', 'subtract']; Missing 'operands' key
+
+  Model's full response:
+    <calculator>
+    operation: multiply
+    operands:
+      - operation: add
+        operands:
+          - 123
+          - 456
+      - operation: zero
+    </calculator>
+
+  YAML extracted:
+    operation: multiply
+    operands:
+      - operation: add
+        operands:
+          - 123
+          - 456
+      - operation: zero
+
+  Attempt 2:
+  Check level: structural
+  Status: FAILED
+  Issues: Nested operand 2: Unsupported operation 'zero'. Allowed operations: ['add', 'divide', 'multiply', 'subtract']; Missing 'operands' key
+
+  Model's full response:
+    <calculator>
+    operation: multiply
+    operands:
+      - operation: add
+        operands:
+          - 123
+          - 456
+      - operation: zero
+    </calculator>
+
+  YAML extracted:
+    operation: multiply
+    operands:
+      - operation: add
+        operands:
+          - 123
+          - 456
+      - operation: zero
+
+  Attempt 3:
+  Check level: structural
+  Status: FAILED_MAX_RETRIES
+  Issues: Nested operand 2: Unsupported operation 'zero'. Allowed operations: ['add', 'divide', 'multiply', 'subtract']; Missing 'operands' key
+
+  Model's full response:
+    <calculator>
+    operation: multiply
+    operands:
+      - operation: add
+        operands:
+          - 123
+          - 456
+      - operation: zero
+    </calculator>
+
+  YAML extracted:
+    operation: multiply
+    operands:
+      - operation: add
+        operands:
+          - 123
+          - 456
+      - operation: zero
+
+  Attempt 3:
+  Check level: structural
+  Status: FAILED_MAX_RETRIES
+  Issues: Nested operand 2: Unsupported operation 'zero'. Allowed operations: ['add', 'divide', 'multiply', 'subtract']; Missing 'operands' key
+
+  Model's full response:
+    <calculator>
+    operation: subtract
+    operands:
+      - operation: add
+        operands:
+          - 123
+          - 456
+      - operation: zero
+    </calculator>
+
+  YAML extracted:
+    operation: subtract
+    operands:
+      - operation: add
+        operands:
+          - 123
+          - 456
+      - operation: zero
+
+  Attempt 3:
+  Check level: structural
+  Status: FAILED_MAX_RETRIES
+  Issues: Nested operand 2: Unsupported operation 'zero'. Allowed operations: ['add', 'divide', 'multiply', 'subtract']; Missing 'operands' key
+
+  Model's full response:
+    <calculator>
+    operation: subtract
+    operands:
+      - operation: add
+        operands:
+          - 123
+          - 456
+      - operation: zero
+    </calculator>
+
+  YAML extracted:
+    operation: subtract
+    operands:
+      - operation: add
+        operands:
+          - 123
+          - 456
+      - operation: zero
+
+  Attempt 3:
+  Check level: structural
+  Status: FAILED_MAX_RETRIES
+  Issues: Nested operand 2: Unsupported operation 'zero'. Allowed operations: ['add', 'divide', 'multiply', 'subtract']; Missing 'operands' key
+
+  Model's full response:
+    <calculator>
+    operation: subtract
+    operands:
+      - operation: add
+        operands:
+          - 123
+          - 456
+      - operation: zero
+    </calculator>
+
+  YAML extracted:
+    operation: subtract
+    operands:
+      - operation: add
+        operands:
+          - 123
+          - 456
+      - operation: zero
+
+  Attempt 3:
+  Check level: structural
+  Status: FAILED_MAX_RETRIES
+  Issues: Nested operand 2: Unsupported operation 'zero'. Allowed operations: ['add', 'divide', 'multiply', 'subtract']; Missing 'operands' key
+
+  Model's full response:
+    <calculator>
+    operation: subtract
+    operands:
+      - operation: add
+        operands:
+          - 123
+          - 456
+      - operation: zero
+    </calculator>
+
+  YAML extracted:
+    operation: subtract
+    operands:
+      - operation: add
+        operands:
+          - 123
+          - 456
+      - operation: zero
+
+  Attempt 3:
+  Check level: structural
+  Status: FAILED_MAX_RETRIES
+  Issues: Nested operand 2: Unsupported operation 'zero'. Allowed operations: ['add', 'divide', 'multiply', 'subtract']; Missing 'operands' key
+
+  Model's full response:
+    <calculator>
+    operation: subtract
+    operands:
+      - operation: add
+        operands:
+          - 123
+          - 456
+      - operation: zero
+    </calculator>
+
+  YAML extracted:
+    operation: subtract
+    operands:
+      - operation: add
+        operands:
+          - 123
+          - 456
+      - operation: zero
+
+  Attempt 3:
+  Check level: structural
+  Status: FAILED_MAX_RETRIES
+  Issues: Nested operand 2: Unsupported operation 'zero'. Allowed operations: ['add', 'divide', 'multiply', 'subtract']; Missing 'operands' key
+
+  Model's full response:
+    <calculator>
+    operation: subtract
+    operands:
+      - operation: add
+        operands:
+          - 123
+          - 456
+      - operation: zero
+    </calculator>
+
+  YAML extracted:
+    operation: subtract
+    operands:
+      - operation: add
+        operands:
+          - 123
+          - 456
+      - operation: zero
+
+  Attempt 3:
+  Check level: structural
+  Status: FAILED_MAX_RETRIES
+  Issues: Nested operand 2: Unsupported operation 'zero'. Allowed operations: ['add', 'divide', 'multiply', 'subtract']; Missing 'operands' key
+
+  Model's full response:
+    <calculator>
+    operation: subtract
+    operands:
+      - operation: add
+        operands:
+          - 123
+          - 456
+      - operation: zero
+    </calculator>
+
+  YAML extracted:
+    operation: subtract
+    operands:
+      - operation: add
+        operands:
+          - 123
+          - 456
+      - operation: zero
+
+--------------------------------------------------------------------------------
+
+[ID 68] decimals
+Question: Subtract 15.75 from 100, then divide by 0.25.
+Expected: 337.0
+Predicted: -337.0 ✗
+Tool calls: 1
+Active tool calls: 1
+Retry count: 0
+Total steps: 2
+
+Reflection Process:
+
+  Attempt 0:
+  Check level: structural
+  Status: WARNING
+  Issues: Nested operand 2: Operation 'divide' needs at least 2 operands, but only 1 provided
+
+  Model's full response:
+    <calculator>
+    operation: divide
+    operands:
+      - operation: subtract
+        operands:
+          - 15.75
+          - 100
+      - operation: divide
+        operands:
+          - 0.25
+    </calculator>
+
+  YAML extracted:
+    operation: divide
+    operands:
+      - operation: subtract
+        operands:
+          - 15.75
+          - 100
+      - operation: divide
+        operands:
+          - 0.25
+
+--------------------------------------------------------------------------------
+
+[ID 70] complex_logic
+Question: Find the average of 120, 240, and 360, then multiply by 2.
+Expected: 480.0
+Predicted: None ✗
+Tool calls: 8
+Active tool calls: 8
+Retry count: 2
+Total steps: 10
+
+Reflection Process:
+
+  Attempt 1:
+  Check level: structural
+  Status: FAILED
+  Issues: Nested operand 1: Unsupported operation 'average'. Allowed operations: ['add', 'divide', 'multiply', 'subtract']
+  Warnings: Nested operand 2: Operation 'multiply' needs at least 2 operands, but only 1 provided
+
+  Model's full response:
+    <calculator>
+    operation: multiply
+    operands:
+      - operation: average
+        operands:
+          - 120
+          - 240
+          - 360
+      - operation: multiply
+        operands:
+          - 2
+    </calculator>
+
+  YAML extracted:
+    operation: multiply
+    operands:
+      - operation: average
+        operands:
+          - 120
+          - 240
+          - 360
+      - operation: multiply
+        operands:
+          - 2
+
+  Attempt 2:
+  Check level: structural
+  Status: FAILED
+  Issues: Nested operand 1: Unsupported operation 'average'. Allowed operations: ['add', 'divide', 'multiply', 'subtract']
+  Warnings: Nested operand 2: Operation 'multiply' needs at least 2 operands, but only 1 provided
+
+  Model's full response:
+    <calculator>
+    operation: multiply
+    operands:
+      - operation: average
+        operands:
+          - 120
+          - 240
+          - 360
+      - operation: multiply
+        operands:
+          - 2
+    </calculator>
+
+  YAML extracted:
+    operation: multiply
+    operands:
+      - operation: average
+        operands:
+          - 120
+          - 240
+          - 360
+      - operation: multiply
+        operands:
+          - 2
+
+  Attempt 3:
+  Check level: structural
+  Status: FAILED_MAX_RETRIES
+  Issues: Nested operand 1: Unsupported operation 'average'. Allowed operations: ['add', 'divide', 'multiply', 'subtract']
+  Warnings: Nested operand 2: Operation 'divide' needs at least 2 operands, but only 1 provided
+
+  Model's full response:
+    <calculator>
+    operation: multiply
+    operands:
+      - operation: average
+        operands:
+          - 120
+          - 240
+          - 360
+      - operation: divide
+        operands:
+          - 2
+    </calculator>
+
+  YAML extracted:
+    operation: multiply
+    operands:
+      - operation: average
+        operands:
+          - 120
+          - 240
+          - 360
+      - operation: divide
+        operands:
+          - 2
+
+  Attempt 3:
+  Check level: structural
+  Status: FAILED_MAX_RETRIES
+  Issues: Nested operand 1: Unsupported operation 'average'. Allowed operations: ['add', 'divide', 'multiply', 'subtract']
+  Warnings: Nested operand 2: Operation 'subtract' needs at least 2 operands, but only 1 provided
+
+  Model's full response:
+    <calculator>
+    operation: multiply
+    operands:
+      - operation: average
+        operands:
+          - 120
+          - 240
+          - 360
+      - operation: subtract
+        operands:
+          - 2
+    </calculator>
+
+  YAML extracted:
+    operation: multiply
+    operands:
+      - operation: average
+        operands:
+          - 120
+          - 240
+          - 360
+      - operation: subtract
+        operands:
+          - 2
+
+  Attempt 3:
+  Check level: structural
+  Status: FAILED_MAX_RETRIES
+  Issues: Nested operand 1: Unsupported operation 'average'. Allowed operations: ['add', 'divide', 'multiply', 'subtract']
+  Warnings: Nested operand 2: Operation 'subtract' needs at least 2 operands, but only 1 provided
+
+  Model's full response:
+    <calculator>
+    operation: multiply
+    operands:
+      - operation: average
+        operands:
+          - 120
+          - 240
+          - 360
+      - operation: subtract
+        operands:
+          - 2
+    </calculator>
+
+  YAML extracted:
+    operation: multiply
+    operands:
+      - operation: average
+        operands:
+          - 120
+          - 240
+          - 360
+      - operation: subtract
+        operands:
+          - 2
+
+  Attempt 3:
+  Check level: structural
+  Status: FAILED_MAX_RETRIES
+  Issues: Nested operand 1: Unsupported operation 'average'. Allowed operations: ['add', 'divide', 'multiply', 'subtract']
+  Warnings: Nested operand 2: Operation 'subtract' needs at least 2 operands, but only 1 provided
+
+  Model's full response:
+    <calculator>
+    operation: multiply
+    operands:
+      - operation: average
+        operands:
+          - 120
+          - 240
+          - 360
+      - operation: subtract
+        operands:
+          - 2
+    </calculator>
+
+  YAML extracted:
+    operation: multiply
+    operands:
+      - operation: average
+        operands:
+          - 120
+          - 240
+          - 360
+      - operation: subtract
+        operands:
+          - 2
+
+  Attempt 3:
+  Check level: structural
+  Status: FAILED_MAX_RETRIES
+  Issues: Nested operand 1: Unsupported operation 'average'. Allowed operations: ['add', 'divide', 'multiply', 'subtract']
+  Warnings: Nested operand 2: Operation 'subtract' needs at least 2 operands, but only 1 provided
+
+  Model's full response:
+    <calculator>
+    operation: multiply
+    operands:
+      - operation: average
+        operands:
+          - 120
+          - 240
+          - 360
+      - operation: subtract
+        operands:
+          - 2
+    </calculator>
+
+  YAML extracted:
+    operation: multiply
+    operands:
+      - operation: average
+        operands:
+          - 120
+          - 240
+          - 360
+      - operation: subtract
+        operands:
+          - 2
+
+  Attempt 3:
+  Check level: structural
+  Status: FAILED_MAX_RETRIES
+  Issues: Nested operand 1: Unsupported operation 'average'. Allowed operations: ['add', 'divide', 'multiply', 'subtract']
+  Warnings: Nested operand 2: Operation 'subtract' needs at least 2 operands, but only 1 provided
+
+  Model's full response:
+    <calculator>
+    operation: multiply
+    operands:
+      - operation: average
+        operands:
+          - 120
+          - 240
+          - 360
+      - operation: subtract
+        operands:
+          - 2
+    </calculator>
+
+  YAML extracted:
+    operation: multiply
+    operands:
+      - operation: average
+        operands:
+          - 120
+          - 240
+          - 360
+      - operation: subtract
+        operands:
+          - 2
+
+  Attempt 3:
+  Check level: structural
+  Status: FAILED_MAX_RETRIES
+  Issues: Nested operand 1: Unsupported operation 'average'. Allowed operations: ['add', 'divide', 'multiply', 'subtract']
+  Warnings: Nested operand 2: Operation 'subtract' needs at least 2 operands, but only 1 provided
+
+  Model's full response:
+    <calculator>
+    operation: multiply
+    operands:
+      - operation: average
+        operands:
+          - 120
+          - 240
+          - 360
+      - operation: subtract
+        operands:
+          - 2
+    </calculator>
+
+  YAML extracted:
+    operation: multiply
+    operands:
+      - operation: average
+        operands:
+          - 120
+          - 240
+          - 360
+      - operation: subtract
+        operands:
+          - 2
+
+  Attempt 3:
+  Check level: structural
+  Status: FAILED_MAX_RETRIES
+  Issues: Nested operand 1: Unsupported operation 'average'. Allowed operations: ['add', 'divide', 'multiply', 'subtract']
+  Warnings: Nested operand 2: Operation 'subtract' needs at least 2 operands, but only 1 provided
+
+  Model's full response:
+    <calculator>
+    operation: multiply
+    operands:
+      - operation: average
+        operands:
+          - 120
+          - 240
+          - 360
+      - operation: subtract
+        operands:
+          - 2
+    </calculator>
+
+  YAML extracted:
+    operation: multiply
+    operands:
+      - operation: average
+        operands:
+          - 120
+          - 240
+          - 360
+      - operation: subtract
+        operands:
+          - 2
+
+--------------------------------------------------------------------------------
+
+[ID 71] nested_2
+Question: Subtract the sum of 15 and 25 from the product of 10 and 10.
+Expected: 60.0
+Predicted: 125.0 ✗
+Tool calls: 1
+Active tool calls: 1
+Retry count: 0
+Total steps: 2
+
+Reflection Process:
+
+  Attempt 0:
+  Check level: structural
+  Status: WARNING
+  Issues: Nested operand 2: Operation 'add' needs at least 2 operands, but only 1 provided
+
+  Model's full response:
+    <calculator>
+    operation: subtract
+    operands:
+      - operation: multiply
+        operands:
+          - 10
+          - 15
+      - operation: add
+        operands:
+          - 25
+    </calculator>
+
+  YAML extracted:
+    operation: subtract
+    operands:
+      - operation: multiply
+        operands:
+          - 10
+          - 15
+      - operation: add
+        operands:
+          - 25
+
+--------------------------------------------------------------------------------
+
+[ID 74] decimals
+Question: What is 1/4 of 1000 minus 50?
+Expected: 200.0
+Predicted: -46.0 ✗
+Tool calls: 3
+Active tool calls: 1
+Retry count: 2
+Total steps: 6
+
+Reflection Process:
+
+  Attempt 0:
+  Check level: structural
+  Status: WARNING
+  Issues: Nested operand 2: Operation 'subtract' needs at least 2 operands, but only 1 provided
+
+  Model's full response:
+    <calculator>
+    operation: subtract
+    operands:
+      - operation: divide
+        operands:
+          - 1000
+          - 4
+      - operation: subtract
+        operands:
+          - 50
+    </calculator>
+
+  YAML extracted:
+    operation: subtract
+    operands:
+      - operation: divide
+        operands:
+          - 1000
+          - 4
+      - operation: subtract
+        operands:
+          - 50
+
+  Attempt 1:
+  Check level: overall
+  Status: FAILED
+  Issues: Numbers from question not used in any calculator call: ['1']
+
+  Model's full response:
+    1/4 of 1000 minus 50 is equal to 200.0.
+
+  Attempt 1:
+  Check level: structural
+  Status: WARNING
+  Issues: Nested operand 2: Operation 'subtract' needs at least 2 operands, but only 1 provided
+
+  Model's full response:
+    <calculator>
+    operation: subtract
+    operands:
+      - operation: divide
+        operands:
+          - 1000
+          - 1
+      - operation: subtract
+        operands:
+          - 50
+    </calculator>
+
+  YAML extracted:
+    operation: subtract
+    operands:
+      - operation: divide
+        operands:
+          - 1000
+          - 1
+      - operation: subtract
+        operands:
+          - 50
+
+  Attempt 2:
+  Check level: overall
+  Status: FAILED
+  Issues: Numbers from question not used in any calculator call: ['4']
+
+  Model's full response:
+    1/4 of 1000 minus 50 is equal to 950.0.
+
+  Attempt 2:
+  Check level: structural
+  Status: WARNING
+  Issues: Nested operand 2: Operation 'subtract' needs at least 2 operands, but only 1 provided
+
+  Model's full response:
+    <calculator>
+    operation: subtract
+    operands:
+      - operation: divide
+        operands:
+          - 4
+          - 1
+      - operation: subtract
+        operands:
+          - 50
+    </calculator>
+
+  YAML extracted:
+    operation: subtract
+    operands:
+      - operation: divide
+        operands:
+          - 4
+          - 1
+      - operation: subtract
+        operands:
+          - 50
+
+--------------------------------------------------------------------------------
+
+[ID 78] multi_step
+Question: What is 1000 divided by 10, then divided by 10 again?
+Expected: 10.0
+Predicted: 100.0 ✗
+Tool calls: 1
+Active tool calls: 1
+Retry count: 0
+Total steps: 2
+
+No reflection triggered
+
+--------------------------------------------------------------------------------
+
+[ID 80] decimals
+Question: What is 12.5% of 800?
+Expected: 100.0
+Predicted: 10000.0 ✗
+Tool calls: 1
+Active tool calls: 1
+Retry count: 0
+Total steps: 2
+
+No reflection triggered
+
+--------------------------------------------------------------------------------
+
+[ID 81] nested_3
+Question: Multiply 10 by the sum of 5 and 5, then subtract 50.
+Expected: 50.0
+Predicted: 0.0 ✗
+Tool calls: 3
+Active tool calls: 1
+Retry count: 2
+Total steps: 6
+
+Reflection Process:
+
+  Attempt 1:
+  Check level: overall
+  Status: FAILED
+  Issues: Numbers from question not used in any calculator call: ['50']
+  Warnings: Operations mentioned in question but not used: {'subtract'}
+
+  Model's full response:
+    Answer: 100.0
+
+  Attempt 1:
+  Check level: structural
+  Status: WARNING
+  Issues: Nested operand 2: Operation 'multiply' needs at least 2 operands, but only 1 provided
+
+  Model's full response:
+    <calculator>
+    operation: subtract
+    operands:
+      - 100.0
+      - operation: multiply
+        operands:
+          - 50
+    </calculator>
+
+  YAML extracted:
+    operation: subtract
+    operands:
+      - 100.0
+      - operation: multiply
+        operands:
+          - 50
+
+  Attempt 2:
+  Check level: overall
+  Status: FAILED
+  Issues: Numbers from question not used in any calculator call: ['10', '5', '5']
+  Warnings: Operations mentioned in question but not used: {'add'}
+
+  Model's full response:
+    Answer: 50.0
+
+  Attempt 2:
+  Check level: overall
+  Status: WARNING
+  Issues: Operations mentioned in question but not used: {'multiply'}
+
+  Model's full response:
+    Answer: 0.0
+
+--------------------------------------------------------------------------------
+
+[ID 84] multi_step
+Question: Add 123 to 456, then subtract 78.
+Expected: 501.0
+Predicted: 411.0 ✗
+Tool calls: 3
+Active tool calls: 1
+Retry count: 2
+Total steps: 6
+
+Reflection Process:
+
+  Attempt 1:
+  Check level: overall
+  Status: FAILED
+  Issues: Numbers from question not used in any calculator call: ['78']
+  Warnings: Operations mentioned in question but not used: {'subtract'}
+
+  Model's full response:
+    After adding 123 to 456, you get 579.0. Then, subtracting 78 from 579.0 gives you 501.0.
+
+  Attempt 2:
+  Check level: overall
+  Status: FAILED
+  Issues: Numbers from question not used in any calculator call: ['456']
+  Warnings: Operations mentioned in question but not used: {'add'}
+
+  Model's full response:
+    Adding 123 to 456 gives you 579.0. Subtracting 78 from 579.0 gives you 501.0.
+
+  Attempt 2:
+  Check level: overall
+  Status: WARNING
+  Issues: Operations mentioned in question but not used: {'add'}
+
+  Model's full response:
+    Adding 123 to 456 gives you 579.0. Subtracting 78 from 579.0 gives you 501.0. Subtracting 456 from 501.0 gives you 411.0.
+
+--------------------------------------------------------------------------------
+
+[ID 90] multi_step
+Question: Divide 500 by 2, then by 2, then by 5.
+Expected: 25.0
+Predicted: 100.0 ✗
+Tool calls: 1
+Active tool calls: 1
+Retry count: 0
+Total steps: 2
+
+Reflection Process:
+
+  Attempt 0:
+  Check level: structural
+  Status: WARNING
+  Issues: Operation 'divide' needs at least 2 operands, but only 1 provided; Nested operand 1: Nested operand 2: Nested operand 2: Nested operand 2: Operation 'divide' needs at least 2 operands, but only 1 provided
+
+  Model's full response:
+    <calculator>
+    operation: divide
+    operands:
+      - operation: divide
+        operands:
+          - 500
+          - operation: divide
+            operands:
+              - 2
+              - operation: divide
+                operands:
+                  - 2
+                  - operation: divide
+                    operands:
+                      - 5
+    </calculator>
+
+  YAML extracted:
+    operation: divide
+    operands:
+      - operation: divide
+        operands:
+          - 500
+          - operation: divide
+            operands:
+              - 2
+              - operation: divide
+                operands:
+                  - 2
+                  - operation: divide
+                    operands:
+                      - 5
+
+--------------------------------------------------------------------------------
+
+[ID 93] nested_3
+Question: Add 10 to the product of 5 and the sum of 4 and 6.
+Expected: 60.0
+Predicted: 110.0 ✗
+Tool calls: 1
+Active tool calls: 1
+Retry count: 0
+Total steps: 2
+
+Reflection Process:
+
+  Attempt 0:
+  Check level: structural
+  Status: WARNING
+  Issues: Operation 'add' needs at least 2 operands, but only 1 provided
+
+  Model's full response:
+    <calculator>
+    operation: add
+    operands:
+      - operation: multiply
+        operands:
+          - 10
+          - operation: add
+            operands:
+              - 5
+              - operation: add
+                operands:
+                  - 4
+                  - 6
+    </calculator>
+
+  YAML extracted:
+    operation: add
+    operands:
+      - operation: multiply
+        operands:
+          - 10
+          - operation: add
+            operands:
+              - 5
+              - operation: add
+                operands:
+                  - 4
+                  - 6
+
+--------------------------------------------------------------------------------
+
+[ID 95] nested_2
+Question: Divide 1000 by the sum of 125 and 125.
+Expected: 4.0
+Predicted: 0.25 ✗
+Tool calls: 1
+Active tool calls: 1
+Retry count: 0
+Total steps: 2
+
+Reflection Process:
+
+  Attempt 0:
+  Check level: structural
+  Status: WARNING
+  Issues: Nested operand 2: Operation 'divide' needs at least 2 operands, but only 1 provided
+
+  Model's full response:
+    <calculator>
+    operation: divide
+    operands:
+      - operation: add
+        operands:
+          - 125
+          - 125
+      - operation: divide
+        operands:
+          - 1000
+    </calculator>
+
+  YAML extracted:
+    operation: divide
+    operands:
+      - operation: add
+        operands:
+          - 125
+          - 125
+      - operation: divide
+        operands:
+          - 1000
+
+--------------------------------------------------------------------------------
+
+[ID 96] multi_step
+Question: Take 100, add 200, subtract 50, multiply by 2.
+Expected: 500.0
+Predicted: 30000.0 ✗
+Tool calls: 1
+Active tool calls: 1
+Retry count: 0
+Total steps: 2
+
+Reflection Process:
+
+  Attempt 0:
+  Check level: structural
+  Status: WARNING
+  Issues: Nested operand 2: Operation 'subtract' needs at least 2 operands, but only 1 provided; Nested operand 3: Operation 'multiply' needs at least 2 operands, but only 1 provided
+
+  Model's full response:
+    <calculator>
+    operation: multiply
+    operands:
+      - operation: add
+        operands:
+          - 100
+          - 200
+      - operation: subtract
+        operands:
+          - 50
+      - operation: multiply
+        operands:
+          - 2
+    </calculator>
+
+  YAML extracted:
+    operation: multiply
+    operands:
+      - operation: add
+        operands:
+          - 100
+          - 200
+      - operation: subtract
+        operands:
+          - 50
+      - operation: multiply
+        operands:
+          - 2
+
+--------------------------------------------------------------------------------
+

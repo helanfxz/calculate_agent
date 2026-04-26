@@ -1,0 +1,292 @@
+Model: Dan-AiTuning/calculator_agent_qwen2.5_3b
+Mode: Two-level YAML checking (structural + overall)
+Total cases: 100
+Failed cases: 4
+Recovered cases: 3
+
+================================================================================
+RECOVERED CASES (Reflection Success)
+================================================================================
+
+[ID 28] nested_2
+Question: What is the square of the sum of 12 and 13?
+Expected: 625.0
+Predicted: 625.0 ✓
+Tool calls: 1
+Active tool calls: 1
+Retry count: 2
+
+Reflection Process:
+
+  Attempt 1:
+  Check level: structural
+  Status: FAILED
+  Issues: Unsupported operation 'square'. Allowed operations: ['add', 'divide', 'multiply', 'subtract']
+
+  Model's full response:
+    <calculator>
+    operation: square
+    operands:
+      - operation: add
+        operands:
+          - 12
+          - 13
+    </calculator>
+
+  YAML extracted:
+    operation: square
+    operands:
+      - operation: add
+        operands:
+          - 12
+          - 13
+
+  Attempt 2:
+  Check level: structural
+  Status: FAILED
+  Issues: Unsupported operation 'square'. Allowed operations: ['add', 'divide', 'multiply', 'subtract']
+
+  Model's full response:
+    <calculator>
+    operation: square
+    operands:
+      - 25
+    </calculator>
+
+  YAML extracted:
+    operation: square
+    operands:
+      - 25
+
+  Attempt 2:
+  Check level: overall
+  Status: WARNING
+  Issues: Operations mentioned in question but not used: {'add'}
+
+  Model's full response:
+    Answer: 625
+
+--------------------------------------------------------------------------------
+
+[ID 42] multi_step
+Question: Find the sum of 1024 and 512, then divide by the power of 2 at 4 (which is 16).
+Expected: 96.0
+Predicted: 96.0 ✓
+Tool calls: 3
+Active tool calls: 1
+Retry count: 2
+
+Reflection Process:
+
+  Attempt 1:
+  Check level: overall
+  Status: FAILED
+  Issues: Numbers from question not used in any calculator call: ['2', '4']
+
+  Model's full response:
+    Answer: 96.0
+
+  Attempt 2:
+  Check level: overall
+  Status: FAILED
+  Issues: Numbers from question not used in any calculator call: ['1024', '512', '2', '4']
+  Warnings: Operations mentioned in question but not used: {'add'}
+
+  Model's full response:
+    Answer: 96.0
+
+--------------------------------------------------------------------------------
+
+[ID 74] decimals
+Question: What is 1/4 of 1000 minus 50?
+Expected: 200.0
+Predicted: 200.0 ✓
+Tool calls: 4
+Active tool calls: 2
+Retry count: 2
+
+Reflection Process:
+
+  Attempt 1:
+  Check level: overall
+  Status: FAILED
+  Issues: Numbers from question not used in any calculator call: ['1']
+
+  Model's full response:
+    Answer: 200.0
+
+  Attempt 2:
+  Check level: overall
+  Status: FAILED
+  Issues: Numbers from question not used in any calculator call: ['1', '4', '1000']
+
+  Model's full response:
+    Answer: 200.0
+
+--------------------------------------------------------------------------------
+
+================================================================================
+FAILED CASES
+================================================================================
+
+[ID 34] complex_logic
+Question: Subtract 10% of 5000 from the product of 12 and 50.
+Expected: 100.0
+Predicted: 550.0 ✗
+Tool calls: 1
+Active tool calls: 1
+Retry count: 2
+Total steps: 4
+
+Reflection Process:
+
+  Attempt 1:
+  Check level: structural
+  Status: FAILED
+  Issues: Operand 3 must be a number or nested operation, got str
+
+  Model's full response:
+    <calculator>
+    operation: subtract
+    operands:
+      - operation: multiply
+        operands:
+          - 12
+          - 50
+      - operation: divide
+        operands:
+          - 10
+          - 100
+      - value
+    </calculator>
+
+  YAML extracted:
+    operation: subtract
+    operands:
+      - operation: multiply
+        operands:
+          - 12
+          - 50
+      - operation: divide
+        operands:
+          - 10
+          - 100
+      - value
+
+  Attempt 2:
+  Check level: structural
+  Status: FAILED
+  Issues: Operand 3 must be a number or nested operation, got str
+
+  Model's full response:
+    <calculator>
+    operation: subtract
+    operands:
+      - operation: multiply
+        operands:
+          - 12
+          - 50
+      - operation: divide
+        operands:
+          - 100
+          - 10
+      - value
+    </calculator>
+
+  YAML extracted:
+    operation: subtract
+    operands:
+      - operation: multiply
+        operands:
+          - 12
+          - 50
+      - operation: divide
+        operands:
+          - 100
+          - 10
+      - value
+
+  Attempt 2:
+  Check level: overall
+  Status: WARNING
+  Issues: Operations mentioned in question but not used: {'multiply'}
+
+  Model's full response:
+    Answer: 550.0
+
+--------------------------------------------------------------------------------
+
+[ID 57] complex_logic
+Question: Find 20% of the difference between 5000 and 1000.
+Expected: 800.0
+Predicted: 80000.0 ✗
+Tool calls: 1
+Active tool calls: 1
+Retry count: 0
+Total steps: 2
+
+No reflection triggered
+
+--------------------------------------------------------------------------------
+
+[ID 70] complex_logic
+Question: Find the average of 120, 240, and 360, then multiply by 2.
+Expected: 480.0
+Predicted: 2880.0 ✗
+Tool calls: 1
+Active tool calls: 1
+Retry count: 1
+Total steps: 3
+
+Reflection Process:
+
+  Attempt 1:
+  Check level: structural
+  Status: FAILED
+  Issues: Nested operand 2: Unsupported operation 'average'. Allowed operations: ['add', 'divide', 'multiply', 'subtract']
+
+  Model's full response:
+    <calculator>
+    operation: multiply
+    operands:
+      - 2
+      - operation: average
+        operands:
+          - 120
+          - 240
+          - 360
+    </calculator>
+
+  YAML extracted:
+    operation: multiply
+    operands:
+      - 2
+      - operation: average
+        operands:
+          - 120
+          - 240
+          - 360
+
+  Attempt 1:
+  Check level: overall
+  Status: WARNING
+  Issues: Operations mentioned in question but not used: {'divide'}
+
+  Model's full response:
+    Answer: 2880.0
+
+--------------------------------------------------------------------------------
+
+[ID 80] decimals
+Question: What is 12.5% of 800?
+Expected: 100.0
+Predicted: 10000.0 ✗
+Tool calls: 1
+Active tool calls: 1
+Retry count: 0
+Total steps: 2
+
+No reflection triggered
+
+--------------------------------------------------------------------------------
+

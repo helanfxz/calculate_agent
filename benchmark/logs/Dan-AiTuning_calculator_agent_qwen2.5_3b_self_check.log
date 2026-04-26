@@ -1,0 +1,654 @@
+Model: Dan-AiTuning/calculator_agent_qwen2.5_3b
+Mode: Prompt self-check before calculator execution
+Total cases: 100
+Failed cases: 6
+Cases with self-check correction: 6
+Correct cases after self-check correction: 4
+
+================================================================================
+SELF-CHECK CORRECTIONS
+================================================================================
+
+[ID 26] nested_2 PASS
+Question: Subtract the sum of 125 and 75 from the product of 40 and 15.
+Expected: 400.0
+Predicted: 400.0
+Tool calls: 1
+Self-check calls: 1
+Total steps: 2
+Final response:
+  Answer: 400.0
+
+Self-check process:
+
+  Step 1
+  Status: corrected
+  Candidate YAML:
+    operation: subtract
+    operands:
+      - operation: multiply
+        operands:
+          - 40
+          - 15
+      - operation: add
+        operands:
+          - 125
+          - 75
+  Checker reply:
+    <calculator>
+    operation: subtract
+    operands:
+      - operation: multiply
+        operands:
+          - 40
+          - 15
+      - 200
+    </calculator>
+  Selected YAML:
+    operation: subtract
+    operands:
+      - operation: multiply
+        operands:
+          - 40
+          - 15
+      - 200
+
+Executed calculator calls:
+
+  Step 1
+  Self-check status: corrected
+  Calculator success: True
+  Executed YAML:
+    operation: subtract
+    operands:
+      - operation: multiply
+        operands:
+          - 40
+          - 15
+      - 200
+  Calculator output:
+    <output>400.0</output>
+
+--------------------------------------------------------------------------------
+
+[ID 35] complex_logic PASS
+Question: What is the total of 3.5 times 400 plus 2.5 times 600?
+Expected: 2900.0
+Predicted: 2900.0
+Tool calls: 1
+Self-check calls: 1
+Total steps: 2
+Final response:
+  Answer: 2900.0
+
+Self-check process:
+
+  Step 1
+  Status: corrected
+  Candidate YAML:
+    operation: add
+    operands:
+      - operation: multiply
+        operands:
+          - 3.5
+          - 400
+      - operation: multiply
+        operands:
+          - 2.5
+          - 600
+  Checker reply:
+    <calculator>
+    operation: add
+    operands:
+      - operation: multiply
+        operands:
+          - 3.5
+          - 400
+      - operation: multiply
+        operands:
+          - 2.5
+          - 600
+    </calculator>
+
+Executed calculator calls:
+
+  Step 1
+  Self-check status: corrected
+  Calculator success: True
+  Executed YAML:
+    operation: add
+    operands:
+      - operation: multiply
+        operands:
+          - 3.5
+          - 400
+      - operation: multiply
+        operands:
+          - 2.5
+          - 600
+  Calculator output:
+    <output>2900.0</output>
+
+--------------------------------------------------------------------------------
+
+[ID 51] complex_logic PASS
+Question: What is the product of 15 and 15, minus the product of 14 and 14?
+Expected: 29.0
+Predicted: 29.0
+Tool calls: 1
+Self-check calls: 1
+Total steps: 2
+Final response:
+  Answer: 29
+
+Self-check process:
+
+  Step 1
+  Status: corrected
+  Candidate YAML:
+    operation: subtract
+    operands:
+      - operation: multiply
+        operands:
+          - 15
+          - 15
+      - operation: multiply
+        operands:
+          - 14
+          - 14
+  Checker reply:
+    <calculator>
+    operation: subtract
+    operands:
+      - 225
+      - 196
+    </calculator>
+  Selected YAML:
+    operation: subtract
+    operands:
+      - 225
+      - 196
+
+Executed calculator calls:
+
+  Step 1
+  Self-check status: corrected
+  Calculator success: True
+  Executed YAML:
+    operation: subtract
+    operands:
+      - 225
+      - 196
+  Calculator output:
+    <output>29.0</output>
+
+--------------------------------------------------------------------------------
+
+[ID 70] complex_logic FAIL
+Question: Find the average of 120, 240, and 360, then multiply by 2.
+Expected: 480.0
+Predicted: 1600.0
+Tool calls: 1
+Self-check calls: 1
+Total steps: 2
+Final response:
+  Answer: 1600.0
+
+Self-check process:
+
+  Step 1
+  Status: corrected
+  Candidate YAML:
+    operation: multiply
+    operands:
+      - 2
+      - operation: average
+        operands:
+          - 120
+          - 240
+          - 360
+  Checker reply:
+    <calculator>
+    operation: multiply
+    operands:
+      - 2
+      - 800
+    </calculator>
+  Selected YAML:
+    operation: multiply
+    operands:
+      - 2
+      - 800
+
+Executed calculator calls:
+
+  Step 1
+  Self-check status: corrected
+  Calculator success: True
+  Executed YAML:
+    operation: multiply
+    operands:
+      - 2
+      - 800
+  Calculator output:
+    <output>1600.0</output>
+
+--------------------------------------------------------------------------------
+
+[ID 71] nested_2 PASS
+Question: Subtract the sum of 15 and 25 from the product of 10 and 10.
+Expected: 60.0
+Predicted: 60.0
+Tool calls: 1
+Self-check calls: 1
+Total steps: 2
+Final response:
+  Answer: 60.0
+
+Self-check process:
+
+  Step 1
+  Status: corrected
+  Candidate YAML:
+    operation: subtract
+    operands:
+      - operation: multiply
+        operands:
+          - 10
+          - 10
+      - operation: add
+        operands:
+          - 15
+          - 25
+  Checker reply:
+    <calculator>
+    operation: subtract
+    operands:
+      - operation: multiply
+        operands:
+          - 10
+          - 10
+      - operation: add
+        operands:
+          - 15
+          - 25
+    </calculator>
+
+Executed calculator calls:
+
+  Step 1
+  Self-check status: corrected
+  Calculator success: True
+  Executed YAML:
+    operation: subtract
+    operands:
+      - operation: multiply
+        operands:
+          - 10
+          - 10
+      - operation: add
+        operands:
+          - 15
+          - 25
+  Calculator output:
+    <output>60.0</output>
+
+--------------------------------------------------------------------------------
+
+[ID 82] complex_logic FAIL
+Question: Divide 100 by 0.1 and then multiply by 0.1.
+Expected: 100.0
+Predicted: 10.0
+Tool calls: 1
+Self-check calls: 1
+Total steps: 2
+Final response:
+  Answer: 10.0
+
+Self-check process:
+
+  Step 1
+  Status: corrected
+  Candidate YAML:
+    operation: multiply
+    operands:
+      - 0.1
+      - operation: divide
+        operands:
+          - 100
+          - 0.1
+  Checker reply:
+    <calculator>
+    operation: multiply
+    operands:
+      - 0.1
+      - 100
+    </calculator>
+  Selected YAML:
+    operation: multiply
+    operands:
+      - 0.1
+      - 100
+
+Executed calculator calls:
+
+  Step 1
+  Self-check status: corrected
+  Calculator success: True
+  Executed YAML:
+    operation: multiply
+    operands:
+      - 0.1
+      - 100
+  Calculator output:
+    <output>10.0</output>
+
+--------------------------------------------------------------------------------
+
+================================================================================
+FAILED CASES
+================================================================================
+
+[ID 28] nested_2 FAIL
+Question: What is the square of the sum of 12 and 13?
+Expected: 625.0
+Predicted: None
+Tool calls: 1
+Self-check calls: 1
+Total steps: 2
+Final response:
+  <output>
+  output: {output}
+  </output>
+
+Self-check process:
+
+  Step 1
+  Status: accepted_invalid_candidate
+  Validation issue: root has unsupported operation 'square'; allowed operations are ['add', 'divide', 'multiply', 'subtract']
+  Candidate YAML:
+    operation: square
+    operands:
+      - operation: add
+        operands:
+          - 12
+          - 13
+  Checker reply:
+    <check>ok</check>
+
+Executed calculator calls:
+
+  Step 1
+  Self-check status: accepted_invalid_candidate
+  Validation issue: root has unsupported operation 'square'; allowed operations are ['add', 'divide', 'multiply', 'subtract']
+  Calculator success: False
+  Executed YAML:
+    operation: square
+    operands:
+      - operation: add
+        operands:
+          - 12
+          - 13
+  Calculator output:
+    Error: root has unsupported operation 'square'; allowed operations are ['add', 'divide', 'multiply', 'subtract']
+
+--------------------------------------------------------------------------------
+
+[ID 34] complex_logic FAIL
+Question: Subtract 10% of 5000 from the product of 12 and 50.
+Expected: 100.0
+Predicted: 5800.0
+Tool calls: 1
+Self-check calls: 1
+Total steps: 2
+Final response:
+  <output>
+  output
+  {output}
+  Answer: 5800
+
+Self-check process:
+
+  Step 1
+  Status: rejected_invalid_correction
+  Validation issue: root.operands[3] must be a number or nested operation
+  Candidate YAML:
+    operation: subtract
+    operands:
+      - operation: multiply
+        operands:
+          - 12
+          - 50
+      - operation: divide
+        operands:
+          - 10
+          - 100
+      - value
+  Checker reply:
+    <calculator>
+    operation: subtract
+    operands:
+      - operation: multiply
+        operands:
+          - 12
+          - 50
+      - operation: divide
+        operands:
+          - 100
+          - 10
+      - value
+    </calculator>
+
+Executed calculator calls:
+
+  Step 1
+  Self-check status: rejected_invalid_correction
+  Validation issue: root.operands[3] must be a number or nested operation
+  Calculator success: False
+  Executed YAML:
+    operation: subtract
+    operands:
+      - operation: multiply
+        operands:
+          - 12
+          - 50
+      - operation: divide
+        operands:
+          - 10
+          - 100
+      - value
+  Calculator output:
+    Error: root.operands[3] must be a number or nested operation
+
+--------------------------------------------------------------------------------
+
+[ID 57] complex_logic FAIL
+Question: Find 20% of the difference between 5000 and 1000.
+Expected: 800.0
+Predicted: 80000.0
+Tool calls: 1
+Self-check calls: 1
+Total steps: 2
+Final response:
+  Answer: 80000
+
+Self-check process:
+
+  Step 1
+  Status: accepted
+  Candidate YAML:
+    operation: multiply
+    operands:
+      - 20
+      - operation: subtract
+        operands:
+          - 5000
+          - 1000
+  Checker reply:
+    <check>ok</check>
+
+Executed calculator calls:
+
+  Step 1
+  Self-check status: accepted
+  Calculator success: True
+  Executed YAML:
+    operation: multiply
+    operands:
+      - 20
+      - operation: subtract
+        operands:
+          - 5000
+          - 1000
+  Calculator output:
+    <output>80000.0</output>
+
+--------------------------------------------------------------------------------
+
+[ID 70] complex_logic FAIL
+Question: Find the average of 120, 240, and 360, then multiply by 2.
+Expected: 480.0
+Predicted: 1600.0
+Tool calls: 1
+Self-check calls: 1
+Total steps: 2
+Final response:
+  Answer: 1600.0
+
+Self-check process:
+
+  Step 1
+  Status: corrected
+  Candidate YAML:
+    operation: multiply
+    operands:
+      - 2
+      - operation: average
+        operands:
+          - 120
+          - 240
+          - 360
+  Checker reply:
+    <calculator>
+    operation: multiply
+    operands:
+      - 2
+      - 800
+    </calculator>
+  Selected YAML:
+    operation: multiply
+    operands:
+      - 2
+      - 800
+
+Executed calculator calls:
+
+  Step 1
+  Self-check status: corrected
+  Calculator success: True
+  Executed YAML:
+    operation: multiply
+    operands:
+      - 2
+      - 800
+  Calculator output:
+    <output>1600.0</output>
+
+--------------------------------------------------------------------------------
+
+[ID 80] decimals FAIL
+Question: What is 12.5% of 800?
+Expected: 100.0
+Predicted: 10000.0
+Tool calls: 1
+Self-check calls: 1
+Total steps: 2
+Final response:
+  Answer: 10000.0
+
+Self-check process:
+
+  Step 1
+  Status: rejected_invalid_correction
+  Validation issue: YAML parsing failed: Duplicate YAML key: operands
+  Candidate YAML:
+    operation: multiply
+    operands:
+      - 12.5
+      - 800
+  Checker reply:
+    <calculator>
+    operation: divide
+    operands:
+      - 12.5
+      - 100
+    operands:
+      - 800
+    </calculator>
+
+Executed calculator calls:
+
+  Step 1
+  Self-check status: rejected_invalid_correction
+  Validation issue: YAML parsing failed: Duplicate YAML key: operands
+  Calculator success: True
+  Executed YAML:
+    operation: multiply
+    operands:
+      - 12.5
+      - 800
+  Calculator output:
+    <output>10000.0</output>
+
+--------------------------------------------------------------------------------
+
+[ID 82] complex_logic FAIL
+Question: Divide 100 by 0.1 and then multiply by 0.1.
+Expected: 100.0
+Predicted: 10.0
+Tool calls: 1
+Self-check calls: 1
+Total steps: 2
+Final response:
+  Answer: 10.0
+
+Self-check process:
+
+  Step 1
+  Status: corrected
+  Candidate YAML:
+    operation: multiply
+    operands:
+      - 0.1
+      - operation: divide
+        operands:
+          - 100
+          - 0.1
+  Checker reply:
+    <calculator>
+    operation: multiply
+    operands:
+      - 0.1
+      - 100
+    </calculator>
+  Selected YAML:
+    operation: multiply
+    operands:
+      - 0.1
+      - 100
+
+Executed calculator calls:
+
+  Step 1
+  Self-check status: corrected
+  Calculator success: True
+  Executed YAML:
+    operation: multiply
+    operands:
+      - 0.1
+      - 100
+  Calculator output:
+    <output>10.0</output>
+
+--------------------------------------------------------------------------------
+
