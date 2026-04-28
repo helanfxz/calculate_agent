@@ -15,3 +15,9 @@ venv/
 env/
 
 .env
+
+.gitignore
+面试笔记.md
+
+benchmark/logs
+*.csv
